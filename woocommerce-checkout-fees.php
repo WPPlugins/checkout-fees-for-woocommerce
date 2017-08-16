@@ -3,7 +3,7 @@
 Plugin Name: Payment Gateway Based Fees and Discounts for WooCommerce
 Plugin URI: https://wpcodefactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/
 Description: WooCommerce Payment Gateways Fees and Discounts.
-Version: 2.2.2
+Version: 2.3.0
 Author: Algoritmika Ltd
 Author URI: http://www.algoritmika.com
 Text Domain: alg-woocommerce-fees
@@ -41,7 +41,7 @@ if ( ! class_exists( 'Alg_Woocommerce_Checkout_Fees' ) ) :
 /**
  * Main Alg_Woocommerce_Checkout_Fees Class
  *
- * @version 2.2.2
+ * @version 2.3.0
  * @class   Alg_Woocommerce_Checkout_Fees
  */
 final class Alg_Woocommerce_Checkout_Fees {
@@ -52,7 +52,7 @@ final class Alg_Woocommerce_Checkout_Fees {
 	 * @var   string
 	 * @since 2.1.0
 	 */
-	public $version = '2.2.2';
+	public $version = '2.3.0';
 
 	/**
 	 * @var Alg_Woocommerce_Checkout_Fees The single instance of the class
@@ -186,7 +186,7 @@ final class Alg_Woocommerce_Checkout_Fees {
 	/**
 	 * Include required core files used in admin and on the frontend.
 	 *
-	 * @version 2.2.2
+	 * @version 2.3.0
 	 */
 	function includes() {
 		// Settings
@@ -207,7 +207,7 @@ final class Alg_Woocommerce_Checkout_Fees {
 		// Settings - Meta box
 		$this->meta_box_settings = require_once( 'includes/admin/class-wc-checkout-fees-meta-boxes-per-product.php' );
 		// Core
-		require_once( 'includes/class-wc-checkout-fees.php' );
+		$this->core = require_once( 'includes/class-wc-checkout-fees.php' );
 	}
 
 	/**
@@ -239,16 +239,16 @@ final class Alg_Woocommerce_Checkout_Fees {
 
 endif;
 
-if ( ! function_exists( 'create_alg_woocommerce_checkout_fees' ) ) {
+if ( ! function_exists( 'alg_wc_cf' ) ) {
 	/**
 	 * Returns the main instance of Alg_Woocommerce_Checkout_Fees to prevent the need to use globals.
 	 *
-	 * @version 2.0.0
-	 * @return Alg_Woocommerce_Checkout_Fees
+	 * @version 2.3.0
+	 * @return  Alg_Woocommerce_Checkout_Fees
 	 */
-	function create_alg_woocommerce_checkout_fees() {
+	function alg_wc_cf() {
 		return Alg_Woocommerce_Checkout_Fees::instance();
 	}
 }
 
-create_alg_woocommerce_checkout_fees();
+alg_wc_cf();

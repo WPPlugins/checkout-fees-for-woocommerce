@@ -2,7 +2,7 @@
 /**
  * Checkout Fees for WooCommerce - Gateways Section(s) Settings
  *
- * @version 2.2.0
+ * @version 2.3.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -64,7 +64,7 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 	/**
 	 * add_gateway_fees_settings.
 	 *
-	 * @version 2.2.0
+	 * @version 2.3.0
 	 */
 	function add_gateway_fees_settings() {
 
@@ -107,7 +107,18 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 			),
 
 			array(
-				'title'     => __( 'Title', 'alg-woocommerce-fees' ),
+				'type'      => 'sectionend',
+				'id'        => 'alg_gateways_fees_options'
+			),
+
+			array(
+				'title'     => __( 'Fee', 'alg-woocommerce-fees' ),
+				'type'      => 'title',
+				'id'        => 'alg_gateways_fees_fee_options'
+			),
+
+			array(
+				'title'     => __( 'Fee Title', 'alg-woocommerce-fees' ),
 				'desc'      => __( 'Fee (or discount) title to show to customer.', 'alg-woocommerce-fees' ),
 				'id'        => 'alg_gateways_fees_text_' . $key,
 				'default'   => '',
@@ -158,7 +169,65 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 			),
 
 			array(
-				'title'     => __( 'Additional Fee Title (Optional)', 'alg-woocommerce-fees' ),
+				'title'     => __( 'Coupons Rule', 'alg-woocommerce-fees' ),
+				'id'        => 'alg_gateways_fees_coupons_rule_' . $key,
+				'default'   => 'disabled',
+				'type'      => 'select',
+				'options'   => array(
+					'disabled'           => __( 'Disabled', 'alg-woocommerce-fees' ),
+					'only_if_no_coupons' => __( 'Apply fees only if no coupons were applied', 'alg-woocommerce-fees' ),
+					'only_if_coupons'    => __( 'Apply fees only if any coupons were applied', 'alg-woocommerce-fees' ),
+				),
+			),
+
+			array(
+				'title'     => __( 'Product Categories', 'alg-woocommerce-fees' ),
+				'desc'      => __( 'Categories to include.', 'alg-woocommerce-fees' ) .
+					apply_filters(
+						'alg_wc_checkout_fees_option',
+						' '
+						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpcodefactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
+					),
+				'desc_tip'  => __( 'Fee (or discount) will only be added if product of selected category(-ies) is in the cart. Leave blank to disable.', 'alg-woocommerce-fees' ),
+				'id'        => 'alg_gateways_fees_cats_include_' . $key,
+				'default'   => '',
+				'type'      => 'multiselect',
+				'class'     => 'chosen_select',
+				'css'       => 'width: 450px;',
+				'options'   => $product_cats,
+				'custom_attributes' => apply_filters( 'alg_wc_checkout_fees_option', array( 'disabled' => 'disabled' ) ),
+			),
+
+			array(
+				'desc'      => __( 'Categories to exclude.', 'alg-woocommerce-fees' ) .
+					apply_filters(
+						'alg_wc_checkout_fees_option',
+						' '
+						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpcodefactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
+					),
+				'desc_tip'  => __( 'Fee (or discount) will only be added if NO product of selected category(-ies) is in the cart. Leave blank to disable.', 'alg-woocommerce-fees' ),
+				'id'        => 'alg_gateways_fees_cats_exclude_' . $key,
+				'default'   => '',
+				'type'      => 'multiselect',
+				'class'     => 'chosen_select',
+				'css'       => 'width: 450px;',
+				'options'   => $product_cats,
+				'custom_attributes' => apply_filters( 'alg_wc_checkout_fees_option', array( 'disabled' => 'disabled' ) ),
+			),
+
+			array(
+				'type'      => 'sectionend',
+				'id'        => 'alg_gateways_fees_fee_options'
+			),
+
+			array(
+				'title'     => __( 'Additional Fee (Optional)', 'alg-woocommerce-fees' ),
+				'type'      => 'title',
+				'id'        => 'alg_gateways_fees_additional_fee_options'
+			),
+
+			array(
+				'title'     => __( 'Fee Title', 'alg-woocommerce-fees' ),
 				'desc'      => __( 'Fee (or discount) title to show to customer.', 'alg-woocommerce-fees' ),
 				'desc_tip'  => __( 'To display each (i.e. main and additional) fees on different lines in cart (and checkout), you must set different titles. If titles are equal they will be merged into single line.', 'alg-woocommerce-fees' ),
 				'id'        => 'alg_gateways_fees_text_2_' . $key,
@@ -167,7 +236,7 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 			),
 
 			array(
-				'title'     => __( 'Additional Fee Type (Optional)', 'alg-woocommerce-fees' ),
+				'title'     => __( 'Fee Type', 'alg-woocommerce-fees' ),
 				'desc'      => __( 'Fee (or discount) type.', 'alg-woocommerce-fees' ),
 				'desc_tip'  => __( 'Percent or fixed value.', 'alg-woocommerce-fees' ),
 				'id'        => 'alg_gateways_fees_type_2_' . $key,
@@ -180,7 +249,7 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 			),
 
 			array(
-				'title'     => __( 'Additional Fee Value (Optional)', 'alg-woocommerce-fees' ),
+				'title'     => __( 'Fee Value', 'alg-woocommerce-fees' ),
 				'desc'      => __( 'Fee (or discount) value.', 'alg-woocommerce-fees' ),
 				'desc_tip'  => __( 'The value. For discount enter a negative number.', 'alg-woocommerce-fees' ),
 				'id'        => 'alg_gateways_fees_value_2_' . $key,
@@ -190,7 +259,7 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 			),
 
 			array(
-				'title'     => __( 'Minimum Additional Fee Value', 'alg-woocommerce-fees' ),
+				'title'     => __( 'Minimum Fee Value', 'alg-woocommerce-fees' ),
 				'desc'      => __( 'Minimum fee (or discount).', 'alg-woocommerce-fees' ),
 				'desc_tip'  => __( 'Set 0 to disable.', 'alg-woocommerce-fees' ),
 				'id'        => 'alg_gateways_fees_min_fee_2_' . $key,
@@ -200,13 +269,71 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 			),
 
 			array(
-				'title'     => __( 'Maximum Additional Fee Value', 'alg-woocommerce-fees' ),
+				'title'     => __( 'Maximum Fee Value', 'alg-woocommerce-fees' ),
 				'desc'      => __( 'Maximum fee (or discount).', 'alg-woocommerce-fees' ),
 				'desc_tip'  => __( 'Set 0 to disable.', 'alg-woocommerce-fees' ),
 				'id'        => 'alg_gateways_fees_max_fee_2_' . $key,
 				'default'   => 0,
 				'type'      => 'number',
 				'custom_attributes' => array( 'step' => '0.0001', ),
+			),
+
+			array(
+				'title'     => __( 'Coupons Rule', 'alg-woocommerce-fees' ),
+				'id'        => 'alg_gateways_fees_coupons_rule_2_' . $key,
+				'default'   => 'disabled',
+				'type'      => 'select',
+				'options'   => array(
+					'disabled'           => __( 'Disabled', 'alg-woocommerce-fees' ),
+					'only_if_no_coupons' => __( 'Apply fees only if no coupons were applied', 'alg-woocommerce-fees' ),
+					'only_if_coupons'    => __( 'Apply fees only if any coupons were applied', 'alg-woocommerce-fees' ),
+				),
+			),
+
+			array(
+				'title'     => __( 'Product Categories', 'alg-woocommerce-fees' ),
+				'desc'      => __( 'Categories to include.', 'alg-woocommerce-fees' ) .
+					apply_filters(
+						'alg_wc_checkout_fees_option',
+						' '
+						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpcodefactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
+					),
+				'desc_tip'  => __( 'Fee (or discount) will only be added if product of selected category(-ies) is in the cart. Leave blank to disable.', 'alg-woocommerce-fees' ),
+				'id'        => 'alg_gateways_fees_cats_include_fee_2_' . $key,
+				'default'   => get_option( 'alg_gateways_fees_cats_include_' . $key, '' ),
+				'type'      => 'multiselect',
+				'class'     => 'chosen_select',
+				'css'       => 'width: 450px;',
+				'options'   => $product_cats,
+				'custom_attributes' => apply_filters( 'alg_wc_checkout_fees_option', array( 'disabled' => 'disabled' ) ),
+			),
+
+			array(
+				'desc'      => __( 'Categories to exclude.', 'alg-woocommerce-fees' ) .
+					apply_filters(
+						'alg_wc_checkout_fees_option',
+						' '
+						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpcodefactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
+					),
+				'desc_tip'  => __( 'Fee (or discount) will only be added if NO product of selected category(-ies) is in the cart. Leave blank to disable.', 'alg-woocommerce-fees' ),
+				'id'        => 'alg_gateways_fees_cats_exclude_fee_2_' . $key,
+				'default'   => get_option( 'alg_gateways_fees_cats_exclude_' . $key, '' ),
+				'type'      => 'multiselect',
+				'class'     => 'chosen_select',
+				'css'       => 'width: 450px;',
+				'options'   => $product_cats,
+				'custom_attributes' => apply_filters( 'alg_wc_checkout_fees_option', array( 'disabled' => 'disabled' ) ),
+			),
+
+			array(
+				'type'      => 'sectionend',
+				'id'        => 'alg_gateways_fees_additional_fee_options'
+			),
+
+			array(
+				'title'     => __( 'General Options', 'alg-woocommerce-fees' ),
+				'type'      => 'title',
+				'id'        => 'alg_gateways_fees_general_options'
 			),
 
 			array(
@@ -316,42 +443,8 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 			),
 
 			array(
-				'title'     => __( 'Product Categories', 'alg-woocommerce-fees' ),
-				'desc'      => __( 'Categories to include.', 'alg-woocommerce-fees' ) .
-					apply_filters(
-						'alg_wc_checkout_fees_option',
-						' '
-						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpcodefactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
-					),
-				'desc_tip'  => __( 'Fee (or discount) will only be added if product of selected category(-ies) is in the cart. Leave blank to disable.', 'alg-woocommerce-fees' ),
-				'id'        => 'alg_gateways_fees_cats_include_' . $key,
-				'default'   => '',
-				'type'      => 'multiselect',
-				'class'     => 'chosen_select',
-				'css'       => 'width: 450px;',
-				'options'   => $product_cats,
-				'custom_attributes' => apply_filters( 'alg_wc_checkout_fees_option', array( 'disabled' => 'disabled' ) ),
-			),
-
-			array(
-				'desc'      => __( 'Categories to include (additional fee).', 'alg-woocommerce-fees' ) .
-					apply_filters(
-						'alg_wc_checkout_fees_option',
-						' '
-						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpcodefactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
-					),
-				'desc_tip'  => __( 'Fee (or discount) will only be added if product of selected category(-ies) is in the cart. Leave blank to disable.', 'alg-woocommerce-fees' ),
-				'id'        => 'alg_gateways_fees_cats_include_fee_2_' . $key,
-				'default'   => get_option( 'alg_gateways_fees_cats_include_' . $key, '' ),
-				'type'      => 'multiselect',
-				'class'     => 'chosen_select',
-				'css'       => 'width: 450px;',
-				'options'   => $product_cats,
-				'custom_attributes' => apply_filters( 'alg_wc_checkout_fees_option', array( 'disabled' => 'disabled' ) ),
-			),
-
-			array(
-				'desc'      => __( 'Categories to include - Calculation type.', 'alg-woocommerce-fees' ),
+				'title'     => __( 'Product Categories - Calculation type', 'alg-woocommerce-fees' ),
+				'desc'      => __( 'Categories to include.', 'alg-woocommerce-fees' ),
 				'id'        => 'alg_gateways_fees_cats_include_calc_type_' . $key,
 				'default'   => 'for_all_cart',
 				'type'      => 'select',
@@ -362,42 +455,7 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 			),
 
 			array(
-				'title'     => __( '', 'alg-woocommerce-fees' ),
-				'desc'      => __( 'Categories to exclude.', 'alg-woocommerce-fees' ) .
-					apply_filters(
-						'alg_wc_checkout_fees_option',
-						' '
-						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpcodefactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
-					),
-				'desc_tip'  => __( 'Fee (or discount) will only be added if NO product of selected category(-ies) is in the cart. Leave blank to disable.', 'alg-woocommerce-fees' ),
-				'id'        => 'alg_gateways_fees_cats_exclude_' . $key,
-				'default'   => '',
-				'type'      => 'multiselect',
-				'class'     => 'chosen_select',
-				'css'       => 'width: 450px;',
-				'options'   => $product_cats,
-				'custom_attributes' => apply_filters( 'alg_wc_checkout_fees_option', array( 'disabled' => 'disabled' ) ),
-			),
-
-			array(
-				'desc'      => __( 'Categories to exclude (additional fee).', 'alg-woocommerce-fees' ) .
-					apply_filters(
-						'alg_wc_checkout_fees_option',
-						' '
-						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpcodefactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
-					),
-				'desc_tip'  => __( 'Fee (or discount) will only be added if NO product of selected category(-ies) is in the cart. Leave blank to disable.', 'alg-woocommerce-fees' ),
-				'id'        => 'alg_gateways_fees_cats_exclude_fee_2_' . $key,
-				'default'   => get_option( 'alg_gateways_fees_cats_exclude_' . $key, '' ),
-				'type'      => 'multiselect',
-				'class'     => 'chosen_select',
-				'css'       => 'width: 450px;',
-				'options'   => $product_cats,
-				'custom_attributes' => apply_filters( 'alg_wc_checkout_fees_option', array( 'disabled' => 'disabled' ) ),
-			),
-
-			array(
-				'desc'      => __( 'Categories to exclude - Calculation type.', 'alg-woocommerce-fees' ),
+				'desc'      => __( 'Categories to exclude.', 'alg-woocommerce-fees' ),
 				'id'        => 'alg_gateways_fees_cats_exclude_calc_type_' . $key,
 				'default'   => 'for_all_cart',
 				'type'      => 'select',
@@ -409,7 +467,7 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 
 			array(
 				'type'      => 'sectionend',
-				'id'        => 'alg_gateways_fees_options'
+				'id'        => 'alg_gateways_fees_general_options'
 			),
 
 		);

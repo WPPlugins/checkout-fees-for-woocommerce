@@ -9,12 +9,12 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
-/**
- * Get all countries array.
- *
- * @return array
- */
 if ( ! function_exists( 'alg_checkout_fees_get_countries' ) ) {
+	/**
+	 * Get all countries array.
+	 *
+	 * @return array
+	 */
 	function alg_checkout_fees_get_countries() {
 		return array(
 			'AF' => __( 'Afghanistan', 'woocommerce' ),

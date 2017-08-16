@@ -2,7 +2,7 @@
 /**
  * Checkout Fees for WooCommerce - Per Product Meta Boxes
  *
- * @version 2.2.1
+ * @version 2.3.0
  * @since   1.1.0
  * @author  Algoritmika Ltd.
  */
@@ -52,7 +52,7 @@ class Alg_WC_Checkout_Fees_Settings_Per_Product {
 	/**
 	 * get_meta_box_options.
 	 *
-	 * @version 2.2.0
+	 * @version 2.3.0
 	 */
 	function get_meta_box_options() {
 		return array(
@@ -61,6 +61,10 @@ class Alg_WC_Checkout_Fees_Settings_Per_Product {
 				'default' => '',
 				'type'    => 'checkbox',
 				'title'   => '',
+			),
+			array(
+				'type'    => 'title',
+				'title'   => __( 'Fee/Discount', 'alg-woocommerce-fees' ),
 			),
 			array(
 				'name'    => 'alg_checkout_fees_title',
@@ -110,10 +114,25 @@ class Alg_WC_Checkout_Fees_Settings_Per_Product {
 				'custom_atts' => ' step="0.0001"',
 			),
 			array(
+				'name'    => 'alg_checkout_fees_coupons_rule',
+				'default' => 'disabled',
+				'type'    => 'select',
+				'title'   => __( 'Coupons Rule', 'alg-woocommerce-fees' ),
+				'options'   => array(
+					'disabled'           => __( 'Disabled', 'alg-woocommerce-fees' ),
+					'only_if_no_coupons' => __( 'Apply fees only if no coupons were applied', 'alg-woocommerce-fees' ),
+					'only_if_coupons'    => __( 'Apply fees only if any coupons were applied', 'alg-woocommerce-fees' ),
+				),
+			),
+			array(
+				'type'    => 'title',
+				'title'   => __( 'Additional Fee/Discount (Optional)', 'alg-woocommerce-fees' ),
+			),
+			array(
 				'name'    => 'alg_checkout_fees_title_2',
 				'default' => '',
 				'type'    => 'text',
-				'title'   => __( 'Additional Fee/Discount', 'alg-woocommerce-fees' ) . ' ' . __( 'Title', 'alg-woocommerce-fees' ) . ' ' . __( '(Optional)', 'alg-woocommerce-fees' ),
+				'title'   => __( 'Fee/Discount', 'alg-woocommerce-fees' ) . ' ' . __( 'Title', 'alg-woocommerce-fees' ),
 			),
 			array(
 				'name'    => 'alg_checkout_fees_global_override_fee_2',
@@ -129,7 +148,7 @@ class Alg_WC_Checkout_Fees_Settings_Per_Product {
 				'name'    => 'alg_checkout_fees_type_2',
 				'default' => '',
 				'type'    => 'select',
-				'title'   => __( 'Additional Fee Type (Optional)', 'alg-woocommerce-fees' ),
+				'title'   => __( 'Fee Type', 'alg-woocommerce-fees' ),
 				'options'   => array(
 					'fixed'   => __( 'Fixed', 'alg-woocommerce-fees' ),
 					'percent' => __( 'Percent', 'alg-woocommerce-fees' ),
@@ -139,22 +158,37 @@ class Alg_WC_Checkout_Fees_Settings_Per_Product {
 				'name'    => 'alg_checkout_fees_value_2',
 				'default' => '',
 				'type'    => 'number',
-				'title'   => __( 'Additional Fee Value (Optional)', 'alg-woocommerce-fees' ),
+				'title'   => __( 'Fee Value', 'alg-woocommerce-fees' ),
 				'custom_atts' => ' step="0.0001"',
 			),
 			array(
 				'name'    => 'alg_checkout_fees_min_fee_2',
 				'default' => '',
 				'type'    => 'number',
-				'title'   => __( 'Minimum Additional Fee Value', 'alg-woocommerce-fees' ),
+				'title'   => __( 'Minimum Fee Value', 'alg-woocommerce-fees' ),
 				'custom_atts' => ' step="0.0001"',
 			),
 			array(
 				'name'    => 'alg_checkout_fees_max_fee_2',
 				'default' => '',
 				'type'    => 'number',
-				'title'   => __( 'Maximum Additional Fee Value', 'alg-woocommerce-fees' ),
+				'title'   => __( 'Maximum Fee Value', 'alg-woocommerce-fees' ),
 				'custom_atts' => ' step="0.0001"',
+			),
+			array(
+				'name'    => 'alg_checkout_fees_coupons_rule_2',
+				'default' => 'disabled',
+				'type'    => 'select',
+				'title'   => __( 'Coupons Rule', 'alg-woocommerce-fees' ),
+				'options'   => array(
+					'disabled'           => __( 'Disabled', 'alg-woocommerce-fees' ),
+					'only_if_no_coupons' => __( 'Apply fees only if no coupons were applied', 'alg-woocommerce-fees' ),
+					'only_if_coupons'    => __( 'Apply fees only if any coupons were applied', 'alg-woocommerce-fees' ),
+				),
+			),
+			array(
+				'type'    => 'title',
+				'title'   => __( 'General Options', 'alg-woocommerce-fees' ),
 			),
 			array(
 				'name'    => 'alg_checkout_fees_min_cart_amount',
@@ -234,7 +268,7 @@ class Alg_WC_Checkout_Fees_Settings_Per_Product {
 	/**
 	 * save_meta_box.
 	 *
-	 * @version 2.0.0
+	 * @version 2.3.0
 	 */
 	function save_meta_box( $post_id, $post ) {
 		// Check if we are saving with current metabox displayed
@@ -249,6 +283,9 @@ class Alg_WC_Checkout_Fees_Settings_Per_Product {
 				continue;
 			}
 			foreach ( $this->get_meta_box_options() as $option ) {
+				if ( 'title' === $option['type'] ) {
+					continue;
+				}
 				$option_name = $option['name'] . '_' . $gateway_key;
 				$option_value = isset( $_POST[ $option_name ] ) ? $_POST[ $option_name ] : $option['default'];
 				if ( 'checkbox' === $option['type'] ) $option_value = ( '' == $option_value ) ? 'no' : 'yes';
@@ -261,20 +298,13 @@ class Alg_WC_Checkout_Fees_Settings_Per_Product {
 	 * add_meta_box.
 	 */
 	function add_meta_box() {
-		add_meta_box(
-			'alg-' . $this->id,
-			$this->desc,
-			array( $this, 'create_meta_box' ),
-			'product',
-			'normal',
-			'high'
-		);
+		add_meta_box( 'alg-' . $this->id, $this->desc, array( $this, 'create_meta_box' ), 'product', 'normal', 'high' );
 	}
 
 	/**
 	 * create_meta_box.
 	 *
-	 * @version 2.2.1
+	 * @version 2.3.0
 	 */
 	function create_meta_box() {
 
@@ -310,6 +340,13 @@ class Alg_WC_Checkout_Fees_Settings_Per_Product {
 							. '</div>' : '';
 						$html .= '<table>';
 						foreach ( $this->get_meta_box_options() as $option ) {
+							if ( 'title' === $option['type'] ) {
+								$html .= '<tr>';
+								$html .= '<th style="text-align:right;padding:10px;" colspan="2">' .
+									'<span style="font-size:larger;font-weight:bold;">' . $option['title'] . '</span>' . '</th>';
+								$html .= '</tr>';
+								continue;
+							}
 							if ( ! isset( $option['custom_atts'] ) ) {
 								$option['custom_atts'] = '';
 							}

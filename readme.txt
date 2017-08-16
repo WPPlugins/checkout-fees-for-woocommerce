@@ -1,9 +1,9 @@
 === Payment Gateway Based Fees and Discounts for WooCommerce ===
 Contributors: algoritmika,anbinder
-Tags: woocommerce,payment,gateway,fee,discount
+Tags: woocommerce, woo commerce, payment, gateway, fee, discount, algoritmika
 Requires at least: 4.4
 Tested up to: 4.8
-Stable tag: 2.2.2
+Stable tag: 2.3.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -34,7 +34,7 @@ Plugin requires **minimum setup**: after enabling the fee/discount for selected 
 * taxation options,
 * shipping options,
 * product categories,
-* customer countries.
+* customer countries and more.
 
 = Feedback =
 * We are open to your suggestions and feedback. Thank you for using or trying out one of our plugins!
@@ -45,11 +45,17 @@ Plugin requires **minimum setup**: after enabling the fee/discount for selected 
 
 == Installation ==
 
-1. Upload the entire 'checkout-fees-for-woocommerce' folder to the '/wp-content/plugins/' directory
-2. Activate the plugin through the 'Plugins' menu in WordPress
+1. Upload the entire 'checkout-fees-for-woocommerce' folder to the '/wp-content/plugins/' directory.
+2. Activate the plugin through the 'Plugins' menu in WordPress.
 3. Go to WooCommerce > Settings > Payment Gateway Based Fees and Discounts.
 
 == Changelog ==
+
+= 2.3.0 - 16/08/2017 =
+* Dev - "Aelia Currency Switcher for WooCommerce" plugin currency conversion filter added to: `get_max_ranges()`, `min_cart_amount`, `max_cart_amount`, `min_fee`, `max_fee`, `min_fee_2`, `max_fee_2`.
+* Dev - "Coupons Rule" options added.
+* Dev - Code refactoring.
+* Dev - Settings restyled.
 
 = 2.2.2 - 27/07/2017 =
 * Fix - Removed additional check if `add_gateways_fees()` has already been executed (was added in v2.2.1).
