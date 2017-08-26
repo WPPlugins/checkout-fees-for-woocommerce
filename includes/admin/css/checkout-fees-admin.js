@@ -1,3 +1,7 @@
+/**
+ * checkout-fees-admin.js.
+ */
+
 jQuery(document).ready(function() {
 	jQuery("input[name='tabs']").click(function(){
 		jQuery("label").each( function () {

@@ -2,7 +2,7 @@
 /**
  * Checkout Fees for WooCommerce - Info
  *
- * @version 2.3.0
+ * @version 2.3.1
  * @since   2.3.0
  * @author  Algoritmika Ltd.
  */
@@ -81,7 +81,7 @@ class Alg_WC_Checkout_Fees_Info {
 	/**
 	 * get_checkout_fees_info.
 	 *
-	 * @version 2.3.0
+	 * @version 2.3.1
 	 * @since   1.2.0
 	 */
 	function get_checkout_fees_info( $lowest_price_only ) {
@@ -200,25 +200,28 @@ class Alg_WC_Checkout_Fees_Info {
 						$the_price += $local_fee;
 					}
 					$price_diff = ( $the_price - $the_price_incl_tax );
+					$price_diff_percent = round( ( $price_diff / $the_price_incl_tax ) * 100, 0 );
 				} else {
 					$the_price = $the_price_excl_tax;
 					$the_price += $global_fee;
 					$the_price += $local_fee;
 					$price_diff = ( $the_price - $the_price_excl_tax );
+					$price_diff_percent = round( ( $price_diff / $the_price_excl_tax ) * 100, 0 );
 				}
 
 
 				if ( false === $lowest_price_only ) {
 					// Saving for output
 					$single_product_gateways_data[ $available_gateway_key ] = array(
-						'gateway_title'          => $available_gateway->title,
-						'gateway_description'    => $available_gateway->get_description(),
-						'gateway_icon'           => $available_gateway->get_icon(),
-						'product_gateway_price'  => /* wc_price */( $the_price ),
-						'product_original_price' => /* wc_price */( $the_display_price ),
-						'product_price_diff'     => /* wc_price */( $price_diff ),
-						'product_title'          => $the_product->get_title(),
-						'product_variation_atts' => $the_variation_atts,
+						'gateway_title'                 => $available_gateway->title,
+						'gateway_description'           => $available_gateway->get_description(),
+						'gateway_icon'                  => $available_gateway->get_icon(),
+						'product_gateway_price'         => /* wc_price */( $the_price ),
+						'product_original_price'        => /* wc_price */( $the_display_price ),
+						'product_price_diff'            => /* wc_price */( $price_diff ),
+						'product_price_diff_percent'    => $price_diff_percent,
+						'product_title'                 => $the_product->get_title(),
+						'product_variation_atts'        => $the_variation_atts,
 					);
 				} else { // if ( true === $lowest_price_only ) {
 					// Saving lowest price data
@@ -228,6 +231,7 @@ class Alg_WC_Checkout_Fees_Info {
 						$lowest_price_gateway_description  = $available_gateway->get_description();
 						$lowest_price_gateway_icon         = $available_gateway->get_icon();
 						$lowest_price_diff                 = $price_diff;
+						$lowest_price_diff_percent         = $price_diff_percent;
 					}
 				}
 			}
@@ -237,14 +241,15 @@ class Alg_WC_Checkout_Fees_Info {
 			// Saving lowest price info
 			if ( true === $lowest_price_only && '' != $lowest_price_gateway ) {
 				$lowest_price_array[] = array(
-					'gateway_title'          => $lowest_price_gateway,
-					'gateway_description'    => $lowest_price_gateway_description,
-					'gateway_icon'           => $lowest_price_gateway_icon,
-					'product_gateway_price'  => $lowest_price,
-					'product_original_price' => $the_display_price,
-					'product_price_diff'     => $lowest_price_diff,
-					'product_title'          => $the_product->get_title(),
-					'product_variation_atts' => $the_variation_atts,
+					'gateway_title'                 => $lowest_price_gateway,
+					'gateway_description'           => $lowest_price_gateway_description,
+					'gateway_icon'                  => $lowest_price_gateway_icon,
+					'product_gateway_price'         => $lowest_price,
+					'product_original_price'        => $the_display_price,
+					'product_price_diff'            => $lowest_price_diff,
+					'product_price_diff_percent'    => $lowest_price_diff_percent,
+					'product_title'                 => $the_product->get_title(),
+					'product_variation_atts'        => $the_variation_atts,
 				);
 			}
 		}

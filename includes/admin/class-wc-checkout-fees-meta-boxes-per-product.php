@@ -2,7 +2,7 @@
 /**
  * Checkout Fees for WooCommerce - Per Product Meta Boxes
  *
- * @version 2.3.0
+ * @version 2.3.1
  * @since   1.1.0
  * @author  Algoritmika Ltd.
  */
@@ -34,19 +34,21 @@ class Alg_WC_Checkout_Fees_Settings_Per_Product {
 
 	/**
 	 * register_styles.
+	 *
+	 * @version 2.3.1
 	 */
 	function register_styles() {
-		wp_register_style( 'checkout-fees-admin', plugins_url( 'css/checkout-fees-admin.css', __FILE__ ) );
+		wp_register_style( 'checkout-fees-admin', plugins_url( 'css/checkout-fees-admin.css', __FILE__ ), array(), alg_wc_cf()->version );
 	}
 
 	/**
 	 * enqueue_styles.
 	 *
-	 * @version 2.0.0
+	 * @version 2.3.1
 	 */
 	function enqueue_styles() {
 		wp_enqueue_style( 'checkout-fees-admin' );
-		wp_enqueue_script( 'checkout-fees-admin-js', plugins_url( 'css/checkout-fees-admin.js', __FILE__ ) );
+		wp_enqueue_script( 'checkout-fees-admin-js', plugins_url( 'css/checkout-fees-admin.js', __FILE__ ), array(), alg_wc_cf()->version );
 	}
 
 	/**
@@ -304,7 +306,7 @@ class Alg_WC_Checkout_Fees_Settings_Per_Product {
 	/**
 	 * create_meta_box.
 	 *
-	 * @version 2.3.0
+	 * @version 2.3.1
 	 */
 	function create_meta_box() {
 
@@ -313,6 +315,7 @@ class Alg_WC_Checkout_Fees_Settings_Per_Product {
 		$available_gateways = $woocommerce->payment_gateways->payment_gateways();
 
 		$html = '';
+		$html .= '<div class="alg_checkout_fees">';
 		$html .= '<ul class="tabs">';
 
 			// Tab Labels
@@ -391,6 +394,7 @@ class Alg_WC_Checkout_Fees_Settings_Per_Product {
 				$html .= '</li>';
 			}
 		$html .= '</ul>';
+		$html .= '</div>';
 		echo $html;
 		echo '<input type="hidden" name="alg_checkout_fees_' . $this->id . '_save_post" value="alg_checkout_fees_' . $this->id . '_save_post">';
 

@@ -1,8 +1,14 @@
-.tabs input[type=radio] {
+/**
+ * checkout-fees-admin.css.
+ *
+ * @version 2.3.1
+ */
+
+div.alg_checkout_fees .tabs input[type=radio] {
 	display:none;
 }
 
-.tabs {
+div.alg_checkout_fees .tabs {
 	/* width: 650px; */
 	width: 90%;
 	float: none;
@@ -11,18 +17,18 @@
 	/* margin: 75px auto; */
 }
 
-.tabs li {
+div.alg_checkout_fees .tabs li {
 	display: block;
 	margin: 0px;
 }
 
-.labels:after {
+div.alg_checkout_fees .labels:after {
 	content: '';
 	display: table;
 	clear: both;
 }
 
-.tabs label {
+div.alg_checkout_fees .tabs label {
 	display: inline-block;
 	float: left;
 	padding: 10px 20px;
@@ -37,11 +43,11 @@
 	margin: 0px 1px 1px 0px;
 }
 
-.tabs label:hover {
+div.alg_checkout_fees .tabs label:hover {
 	background: #eee;
 }
 
-.tab-content {
+div.alg_checkout_fees .tab-content {
 	display: none;
 	width: 100%;
 	padding: 15px;
@@ -51,10 +57,10 @@
 	background-color:#ffffff;
 }
 
-[id^=tab]:checked ~ div[id^=tab-content] {
+div.alg_checkout_fees [id^=tab]:checked ~ div[id^=tab-content] {
 	display: block;
 }
 
-.alg-clicked {
+div.alg_checkout_fees .alg-clicked {
 	background: #ccc !important;
 }

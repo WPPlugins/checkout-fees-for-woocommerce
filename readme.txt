@@ -3,7 +3,7 @@ Contributors: algoritmika,anbinder
 Tags: woocommerce, woo commerce, payment, gateway, fee, discount, algoritmika
 Requires at least: 4.4
 Tested up to: 4.8
-Stable tag: 2.3.0
+Stable tag: 2.3.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -50,6 +50,11 @@ Plugin requires **minimum setup**: after enabling the fee/discount for selected 
 3. Go to WooCommerce > Settings > Payment Gateway Based Fees and Discounts.
 
 == Changelog ==
+
+= 2.3.1 - 26/08/2017 =
+* Dev - Info - `%product_price_diff_percent%` replaceable value added.
+* Dev - Wrapping div (class `alg_checkout_fees`) added to meta box settings.
+* Dev - "General" settings restyled.
 
 = 2.3.0 - 16/08/2017 =
 * Dev - "Aelia Currency Switcher for WooCommerce" plugin currency conversion filter added to: `get_max_ranges()`, `min_cart_amount`, `max_cart_amount`, `min_fee`, `max_fee`, `min_fee_2`, `max_fee_2`.
