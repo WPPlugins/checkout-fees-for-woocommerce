@@ -2,7 +2,7 @@
 /**
  * Checkout Fees for WooCommerce
  *
- * @version 2.3.0
+ * @version 2.3.2
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -142,7 +142,7 @@ class Alg_WC_Checkout_Fees {
 	/**
 	 * add_gateways_fees.
 	 *
-	 * @version 2.3.0
+	 * @version 2.3.2
 	 */
 	function add_gateways_fees( $the_cart ) {
 
@@ -151,6 +151,10 @@ class Alg_WC_Checkout_Fees {
 		} else {
 			return;
 		} */
+
+		if ( ! function_exists( 'WC' ) || ! method_exists( WC(), 'payment_gateways' ) || null == WC()->payment_gateways() ) {
+			return;
+		}
 
 		if ( 'yes' === get_option( 'alg_woocommerce_checkout_fees_hide_on_cart', 'no' ) && is_cart() ) {
 			return;
@@ -409,9 +413,22 @@ class Alg_WC_Checkout_Fees {
 	}
 
 	 /**
+	 * is_wc_version_below_3_2.
+	 *
+	 * @version 2.3.2
+	 * @since   2.3.2
+	 */
+	function is_wc_version_below_3_2() {
+		if ( ! isset( $this->is_wc_version_below_3_2 ) ) {
+			$this->is_wc_version_below_3_2 = version_compare( get_option( 'woocommerce_version', null ), '3.2.0', '<' );
+		}
+		return $this->is_wc_version_below_3_2;
+	}
+
+	 /**
 	 * get_the_fee.
 	 *
-	 * @version 2.3.0
+	 * @version 2.3.2
 	 * @since   1.2.0
 	 */
 	function get_the_fee( $args, $fee_num, $total_in_cart = 0, $is_info_only = false, $info_product_id = 0 ) {
@@ -424,11 +441,11 @@ class Alg_WC_Checkout_Fees {
 					$woocommerce->cart->cart_contents_total :
 					$woocommerce->cart->cart_contents_total + $woocommerce->cart->shipping_total;
 				if ( 'yes' === $add_taxes ) {
-					$tax_total = WC_Tax::get_tax_total( $woocommerce->cart->taxes );
+					$tax_total = ( $this->is_wc_version_below_3_2() ? WC_Tax::get_tax_total( $woocommerce->cart->taxes ) : array_sum( WC()->cart->get_cart_contents_taxes() ) );
 					if ( 'yes' === $exclude_shipping ) {
 						$total_in_cart += $tax_total;
 					} else {
-						$shipping_tax_total = WC_Tax::get_tax_total( $woocommerce->cart->shipping_taxes );
+						$shipping_tax_total = ( $this->is_wc_version_below_3_2() ? WC_Tax::get_tax_total( $woocommerce->cart->shipping_taxes ) : array_sum( WC()->cart->get_shipping_taxes() ) );
 						$total_in_cart += $tax_total + $shipping_tax_total;
 					}
 				}
@@ -494,7 +511,7 @@ class Alg_WC_Checkout_Fees {
 	/**
 	 * maybe_add_cart_fee.
 	 *
-	 * @version 2.1.1
+	 * @version 2.3.2
 	 * @since   1.1.0
 	 */
 	function maybe_add_cart_fee( $args ) {
@@ -511,8 +528,8 @@ class Alg_WC_Checkout_Fees {
 			$taxable = ( 'yes' === $is_taxable ) ? true : false;
 			$tax_class_name = '';
 			if ( $taxable ) {
-				$tax_class_names = array_merge( array( '', ), WC_Tax::get_tax_classes() );
-				$tax_class_name = $tax_class_names[ $tax_class_id ];
+				$tax_class_names = array_merge( array( '' ), WC_Tax::get_tax_classes() );
+				$tax_class_name = ( isset( $tax_class_names[ $tax_class_id ] ) ? $tax_class_names[ $tax_class_id ] : '' );
 			}
 			$fees = $woocommerce->cart->get_fees();
 			if ( 0 != $final_fee_to_add ) {

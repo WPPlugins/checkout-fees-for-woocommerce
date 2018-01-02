@@ -2,7 +2,7 @@
 /**
  * Checkout Fees for WooCommerce - Info
  *
- * @version 2.3.1
+ * @version 2.3.2
  * @since   2.3.0
  * @author  Algoritmika Ltd.
  */
@@ -81,7 +81,7 @@ class Alg_WC_Checkout_Fees_Info {
 	/**
 	 * get_checkout_fees_info.
 	 *
-	 * @version 2.3.1
+	 * @version 2.3.2
 	 * @since   1.2.0
 	 */
 	function get_checkout_fees_info( $lowest_price_only ) {
@@ -173,9 +173,9 @@ class Alg_WC_Checkout_Fees_Info {
 					$the_price = $the_price_incl_tax;
 					if ( 0 != $global_fee ) {
 						if ( 'yes' === get_option( 'alg_gateways_fees_is_taxable_' . $current_gateway ) ) {
-							$tax_class_name = '';
-							$tax_class_names = array_merge( array( '', ), WC_Tax::get_tax_classes() );
-							$tax_class_name = $tax_class_names[ get_option( 'alg_gateways_fees_tax_class_id_' . $current_gateway, 0 ) ];
+							$tax_class_names = array_merge( array( '' ), WC_Tax::get_tax_classes() );
+							$tax_class_name = get_option( 'alg_gateways_fees_tax_class_id_' . $current_gateway, 0 );
+							$tax_class_name = ( isset( $tax_class_names[ $tax_class_name ] ) ? $tax_class_names[ $tax_class_name ] : '' );
 							$tax_rates = WC_Tax::get_rates( $tax_class_name );
 							$fee_taxes = WC_Tax::calc_tax( $global_fee, $tax_rates, false );
 							if ( ! empty( $fee_taxes ) ) {
@@ -187,9 +187,9 @@ class Alg_WC_Checkout_Fees_Info {
 					}
 					if ( 0 != $local_fee ) {
 						if ( 'yes' === get_post_meta( $product_id, '_' . 'alg_checkout_fees_tax_enabled_' . $current_gateway, true ) ) {
-							$tax_class_name = '';
-							$tax_class_names = array_merge( array( '', ), WC_Tax::get_tax_classes() );
-							$tax_class_name = $tax_class_names[ get_post_meta( $product_id, '_' . 'alg_checkout_fees_tax_class_' . $current_gateway, true ) ];
+							$tax_class_names = array_merge( array( '' ), WC_Tax::get_tax_classes() );
+							$tax_class_name = get_post_meta( $product_id, '_' . 'alg_checkout_fees_tax_class_' . $current_gateway, true );
+							$tax_class_name = ( isset( $tax_class_names[ $tax_class_name ] ) ? $tax_class_names[ $tax_class_name ] : '' );
 							$tax_rates = WC_Tax::get_rates( $tax_class_name );
 							$fee_taxes = WC_Tax::calc_tax( $local_fee, $tax_rates, false );
 							if ( ! empty( $fee_taxes ) ) {
@@ -200,13 +200,13 @@ class Alg_WC_Checkout_Fees_Info {
 						$the_price += $local_fee;
 					}
 					$price_diff = ( $the_price - $the_price_incl_tax );
-					$price_diff_percent = round( ( $price_diff / $the_price_incl_tax ) * 100, 0 );
+					$price_diff_percent = ( 0 != $the_price_incl_tax ? round( ( $price_diff / $the_price_incl_tax ) * 100, 0 ) : 0 );
 				} else {
 					$the_price = $the_price_excl_tax;
 					$the_price += $global_fee;
 					$the_price += $local_fee;
 					$price_diff = ( $the_price - $the_price_excl_tax );
-					$price_diff_percent = round( ( $price_diff / $the_price_excl_tax ) * 100, 0 );
+					$price_diff_percent = ( 0 != $the_price_excl_tax ? round( ( $price_diff / $the_price_excl_tax ) * 100, 0 ) : 0 );
 				}
 
 

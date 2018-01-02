@@ -2,8 +2,8 @@
 Contributors: algoritmika,anbinder
 Tags: woocommerce, woo commerce, payment, gateway, fee, discount, algoritmika
 Requires at least: 4.4
-Tested up to: 4.8
-Stable tag: 2.3.1
+Tested up to: 4.9
+Stable tag: 2.3.2
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -50,6 +50,14 @@ Plugin requires **minimum setup**: after enabling the fee/discount for selected 
 3. Go to WooCommerce > Settings > Payment Gateway Based Fees and Discounts.
 
 == Changelog ==
+
+= 2.3.2 - 02/01/2018 =
+* Dev - WooCommerce 3.2 compatibility - `WC_Tax::get_tax_total()` replaced with `get_cart_contents_taxes()` and `get_shipping_taxes()`.
+* Dev - Additional check for `WC()->payment_gateways` to be set, added in `add_gateways_fees()`.
+* Dev - Additional checks for tax class to exist added (in Core and Info).
+* Dev - Additional checks if product's price is zero added (in Info).
+* Dev - Per products settings JS file updated.
+* Dev - "WC tested up to" added to the plugin header.
 
 = 2.3.1 - 26/08/2017 =
 * Dev - Info - `%product_price_diff_percent%` replaceable value added.
