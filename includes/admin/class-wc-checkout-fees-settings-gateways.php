@@ -2,7 +2,7 @@
 /**
  * Checkout Fees for WooCommerce - Gateways Section(s) Settings
  *
- * @version 2.3.0
+ * @version 2.3.3
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -37,9 +37,12 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 	/**
 	 * add_gateway_fees_settings_hook.
 	 *
-	 * @version 2.0.2
+	 * @version 2.3.3
 	 */
 	function add_gateway_fees_settings_hook() {
+		if ( ! isset( $_GET['page'] ) || 'wc-settings' != $_GET['page'] || ! isset( $_GET['tab'] ) || 'alg_checkout_fees' != $_GET['tab'] ) {
+			return;
+		}
 		global $woocommerce;
 		if ( isset( $woocommerce ) ) {
 			$available_gateways = $woocommerce->payment_gateways->payment_gateways();
