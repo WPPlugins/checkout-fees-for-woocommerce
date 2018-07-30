@@ -3,7 +3,7 @@ Contributors: algoritmika, anbinder
 Tags: woocommerce, woo commerce, payment, gateway, fee, discount, algoritmika
 Requires at least: 4.4
 Tested up to: 4.9
-Stable tag: 2.3.3
+Stable tag: 2.4.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -41,7 +41,7 @@ Plugin requires **minimum setup**: after enabling the fee/discount for selected 
 * Drop us a line at [http://www.algoritmika.com](http://www.algoritmika.com).
 
 = More =
-* Visit the [Payment Gateway Based Fees and Discounts for WooCommerce plugin page](https://wpcodefactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/).
+* Visit the [Payment Gateway Based Fees and Discounts for WooCommerce plugin page](https://wpfactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/).
 
 == Installation ==
 
@@ -50,6 +50,18 @@ Plugin requires **minimum setup**: after enabling the fee/discount for selected 
 3. Go to WooCommerce > Settings > Payment Gateway Based Fees and Discounts.
 
 == Changelog ==
+
+= 2.4.0 - 30/07/2018 =
+* Feature - "Merge All Fees" added to "General" section.
+* Feature - "Global Extra Fee" added to "General" section.
+* Dev - Current (i.e. chosen) payment gateway function rewritten (fixes the issue with "zipMoney" payment gateway).
+* Dev - "Customer Countries" options added to both fees separately.
+* Dev - "Europe", "European Union", "Europe excluding EU", "Eurozone", "Africa", "Asia", "Australia and Oceania", "Central America", "North America" and "South America" added as country selection.
+* Dev - Eight more countries added to the list.
+* Dev - "Info" admin settings section added (options moved from "General" section).
+* Dev - Admin settings restyled.
+* Dev - Plugin link updated from <a href="https://wpcodefactory.com">https://wpcodefactory.com</a> to <a href="https://wpfactory.com">https://wpfactory.com</a>.
+* Dev - Code clean up.
 
 = 2.3.3 - 07/01/2018 =
 * Dev - Additional check added in `Alg_WC_Checkout_Fees_Settings_Gateways` (prevents AJAX error on some servers).

@@ -2,7 +2,7 @@
 /**
  * Checkout Fees for WooCommerce - General Section Settings
  *
- * @version 2.3.1
+ * @version 2.4.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -18,7 +18,7 @@ class Alg_WC_Checkout_Fees_Settings_General {
 	 *
 	 * @version 2.2.2
 	 */
-	public function __construct() {
+	function __construct() {
 
 		$this->id   = 'general';
 		$this->desc = __( 'General', 'alg-woocommerce-fees' );
@@ -59,9 +59,18 @@ class Alg_WC_Checkout_Fees_Settings_General {
 	/**
 	 * get_settings.
 	 *
-	 * @version 2.3.1
+	 * @version 2.4.0
+	 * @todo    [now] change capitalization
+	 * @todo    [now] add "reset sections settings"
+	 * @todo    [dev] maybe split into more separate sections (like "Info"), e.g.: "Per Product", "Advanced" etc.
 	 */
 	function get_settings() {
+		$available_gateways = array();
+		if ( function_exists( 'WC' ) && isset( $_GET['page'] ) && 'wc-settings' == $_GET['page'] && isset( $_GET['tab'] ) && 'alg_checkout_fees' == $_GET['tab'] ) {
+			foreach ( WC()->payment_gateways->payment_gateways() as $key => $gateway ) {
+				$available_gateways[ $key ] = $gateway->title;
+			}
+		}
 		$settings = array(
 			array(
 				'title'     => __( 'Payment Gateway Based Fees and Discounts', 'alg-woocommerce-fees' ),
@@ -106,6 +115,23 @@ class Alg_WC_Checkout_Fees_Settings_General {
 				'id'        => 'alg_woocommerce_checkout_fees_per_product_options',
 			),
 			array(
+				'title'     => __( 'General Options', 'alg-woocommerce-fees' ),
+				'type'      => 'title',
+				'id'        => 'alg_woocommerce_checkout_fees_general_options',
+			),
+			array(
+				'title'     => __( 'Merge All Fees', 'alg-woocommerce-fees' ),
+				'desc_tip'  => __( 'This will merge all fees for a gateway into single line (i.e. will display it as a single fee on front end).', 'alg-woocommerce-fees' ),
+				'desc'      => __( 'Enable', 'alg-woocommerce-fees' ),
+				'id'        => 'alg_woocommerce_checkout_fees_merge_all_fees',
+				'default'   => 'no',
+				'type'      => 'checkbox',
+			),
+			array(
+				'type'      => 'sectionend',
+				'id'        => 'alg_woocommerce_checkout_fees_general_options',
+			),
+			array(
 				'title'     => __( 'Max Range Options', 'alg-woocommerce-fees' ),
 				'type'      => 'title',
 				'id'        => 'alg_woocommerce_checkout_fees_range_options',
@@ -132,6 +158,56 @@ class Alg_WC_Checkout_Fees_Settings_General {
 				'id'        => 'alg_woocommerce_checkout_fees_range_options',
 			),
 			array(
+				'title'     => __( 'Global Extra Fee', 'alg-woocommerce-fees' ),
+				'desc'      => __( 'This fee will be added to all gateways. Fee is fixed and not taxable.', 'alg-woocommerce-fees' ),
+				'type'      => 'title',
+				'id'        => 'alg_woocommerce_checkout_fees_global_fee_options',
+			),
+			array(
+				'title'     => __( 'Global Extra Fee', 'alg-woocommerce-fees' ),
+				'desc'      => __( 'Enable', 'alg-woocommerce-fees' ),
+				'id'        => 'alg_woocommerce_checkout_fees_global_fee_enabled',
+				'default'   => 'no',
+				'type'      => 'checkbox',
+			),
+			array(
+				'title'     => __( 'Add as Extra Fee Only', 'alg-woocommerce-fees' ),
+				'desc_tip'  => __( 'Check this, if you want fee to be added only if there are already any other fees added for the gateway.', 'alg-woocommerce-fees' ),
+				'desc'      => __( 'Enable', 'alg-woocommerce-fees' ),
+				'id'        => 'alg_woocommerce_checkout_fees_global_fee_as_extra_enabled',
+				'default'   => 'no',
+				'type'      => 'checkbox',
+			),
+			array(
+				'title'     => __( 'Exclude from Gateways', 'alg-woocommerce-fees' ),
+				'desc_tip'  => __( 'Leave blank to include in all gateways.', 'alg-woocommerce-fees' ),
+				'id'        => 'alg_woocommerce_checkout_fees_global_fee_gateways_excl',
+				'default'   => '',
+				'type'      => 'multiselect',
+				'class'     => 'chosen_select',
+				'options'   => $available_gateways,
+			),
+			array(
+				'title'     => __( 'Fee Title', 'alg-woocommerce-fees' ),
+				'desc'      => __( 'Fee (or discount) title to show to customer.', 'alg-woocommerce-fees' ),
+				'id'        => 'alg_woocommerce_checkout_fees_global_fee_title',
+				'default'   => '',
+				'type'      => 'text',
+			),
+			array(
+				'title'     => __( 'Fee Value', 'alg-woocommerce-fees' ),
+				'desc'      => __( 'Fee (or discount) value.', 'alg-woocommerce-fees' ),
+				'desc_tip'  => __( 'The value. For discount enter a negative number.', 'alg-woocommerce-fees' ),
+				'id'        => 'alg_woocommerce_checkout_fees_global_fee_value',
+				'default'   => 0,
+				'type'      => 'number',
+				'custom_attributes' => array( 'step' => '0.0001' ),
+			),
+			array(
+				'type'      => 'sectionend',
+				'id'        => 'alg_woocommerce_checkout_fees_global_fee_options',
+			),
+			array(
 				'title'     => __( 'Cart Options', 'alg-woocommerce-fees' ),
 				'type'      => 'title',
 				'id'        => 'alg_woocommerce_checkout_fees_cart_options',
@@ -146,122 +222,6 @@ class Alg_WC_Checkout_Fees_Settings_General {
 			array(
 				'type'      => 'sectionend',
 				'id'        => 'alg_woocommerce_checkout_fees_cart_options',
-			),
-			array(
-				'title'     => __( 'Info on Single Product', 'alg-woocommerce-fees' ),
-				'type'      => 'title',
-				'desc'      =>
-					sprintf( __( 'Values that will be replaced in templates below are: %s.', 'alg-woocommerce-fees' ),
-						'<code>' . implode( '</code>, <code>', array(
-							'%gateway_title%',
-							'%gateway_description%',
-							'%gateway_icon%',
-							'%product_title%',
-							'%product_gateway_price%',
-							'%product_variation_atts%',
-							'%product_original_price%',
-							'%product_price_diff%',
-							'%product_price_diff_percent%',
-						) ) . '</code>' ) . '<br>' . '<br>' .
-					sprintf( __( 'You can also use %s and %s shortcodes. Or %s and %s functions.', 'alg-woocommerce-fees' ),
-						'<code>[alg_show_checkout_fees_full_info]</code>',
-						'<code>[alg_show_checkout_fees_lowest_price_info]</code>',
-						'<code>do_shortcode( \'[alg_show_checkout_fees_full_info]\' );</code>',
-						'<code>do_shortcode( \'[alg_show_checkout_fees_lowest_price_info]\' );</code>'
-					),
-				'id'        => 'alg_woocommerce_checkout_fees_info_options',
-			),
-			array(
-				'title'     => __( 'Info on Single Product Page', 'alg-woocommerce-fees' ),
-				'desc'      => __( 'Show', 'alg-woocommerce-fees' ),
-				'desc_tip'  => __( 'This will add gateway fee/discount info on single product frontend page.', 'alg-woocommerce-fees' ),
-				'id'        => 'alg_woocommerce_checkout_fees_info_enabled',
-				'default'   => 'no',
-				'type'      => 'checkbox',
-			),
-			array(
-				'desc'      => __( 'Start HTML', 'alg-woocommerce-fees' ),
-				'id'        => 'alg_woocommerce_checkout_fees_info_start_template',
-				'default'   => '<table>',
-				'type'      => 'textarea',
-				'css'       => 'width:50%;height:50px;',
-			),
-			array(
-				'desc'      => __( 'Row Template HTML', 'alg-woocommerce-fees' ),
-				'id'        => 'alg_woocommerce_checkout_fees_info_row_template',
-				'default'   => '<tr><td><strong>%gateway_title%</strong></td><td>%product_original_price%</td><td>%product_gateway_price%</td><td>%product_price_diff%</td></tr>',
-				'type'      => 'textarea',
-				'css'       => 'width:100%;height:50px;',
-			),
-			array(
-				'desc'      => __( 'End HTML', 'alg-woocommerce-fees' ),
-				'id'        => 'alg_woocommerce_checkout_fees_info_end_template',
-				'default'   => '</table>',
-				'type'      => 'textarea',
-				'css'       => 'width:50%;height:50px;',
-			),
-			array(
-				'desc'      => __( 'Position', 'alg-woocommerce-fees' ),
-				'id'        => 'alg_woocommerce_checkout_fees_info_hook',
-				'default'   => 'woocommerce_single_product_summary',
-				'type'      => 'select',
-				'options'   => array(
-					'woocommerce_single_product_summary'        => __( 'Inside product summary', 'alg-woocommerce-fees' ),
-					'woocommerce_before_single_product_summary' => __( 'Before product summary', 'alg-woocommerce-fees' ),
-					'woocommerce_after_single_product_summary'  => __( 'After product summary',  'alg-woocommerce-fees' ),
-				),
-			),
-			array(
-				'desc'      => __( 'Position Order', 'alg-woocommerce-fees' ),
-				'id'        => 'alg_woocommerce_checkout_fees_info_hook_priority',
-				'default'   => 20,
-				'type'      => 'number',
-			),
-			array(
-				'title'     => __( 'Lowest Price Info on Single Product Page', 'alg-woocommerce-fees' ),
-				'desc'      => __( 'Show', 'alg-woocommerce-fees' ),
-				'desc_tip'  => __( 'This will add gateway fee/discount lowest price info on single product frontend page.', 'alg-woocommerce-fees' ),
-				'id'        => 'alg_woocommerce_checkout_fees_lowest_price_info_enabled',
-				'default'   => 'no',
-				'type'      => 'checkbox',
-			),
-			array(
-				'desc'      => __( 'Template HTML', 'alg-woocommerce-fees' ),
-				'id'        => 'alg_woocommerce_checkout_fees_lowest_price_info_template',
-				'default'   => '<p><strong>%gateway_title%</strong> %product_gateway_price% (%product_price_diff%)</p>',
-				'type'      => 'textarea',
-				'css'       => 'width:100%;height:50px;',
-			),
-			array(
-				'desc'      => __( 'Position', 'alg-woocommerce-fees' ),
-				'id'        => 'alg_woocommerce_checkout_fees_lowest_price_info_hook',
-				'default'   => 'woocommerce_single_product_summary',
-				'type'      => 'select',
-				'options'   => array(
-					'woocommerce_single_product_summary'        => __( 'Inside product summary', 'alg-woocommerce-fees' ),
-					'woocommerce_before_single_product_summary' => __( 'Before product summary', 'alg-woocommerce-fees' ),
-					'woocommerce_after_single_product_summary'  => __( 'After product summary',  'alg-woocommerce-fees' ),
-				),
-			),
-			array(
-				'desc'      => __( 'Position Order', 'alg-woocommerce-fees' ),
-				'id'        => 'alg_woocommerce_checkout_fees_lowest_price_info_hook_priority',
-				'default'   => 20,
-				'type'      => 'number',
-			),
-			array(
-				'title'     => __( 'Variable Products Info', 'alg-woocommerce-fees' ),
-				'id'        => 'alg_woocommerce_checkout_fees_variable_info',
-				'default'   => 'for_each_variation',
-				'type'      => 'select',
-				'options'   => array(
-					'for_each_variation' => __( 'For each variation', 'alg-woocommerce-fees' ),
-					'ranges'             => __( 'As price range', 'alg-woocommerce-fees' ),
-				),
-			),
-			array(
-				'type'      => 'sectionend',
-				'id'        => 'alg_woocommerce_checkout_fees_info_options',
 			),
 			array(
 				'title'     => __( 'Advanced Options', 'alg-woocommerce-fees' ),

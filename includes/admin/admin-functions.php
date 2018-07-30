@@ -2,18 +2,43 @@
 /**
  * Checkout Fees for WooCommerce - Admin Functions
  *
- * @version 2.0.0
+ * @version 2.4.0
  * @since   2.0.0
  * @author  Algoritmika Ltd.
  */
 
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
 
+if ( ! function_exists( 'alg_checkout_fees_get_countries_sets' ) ) {
+	/**
+	 * Get all countries sets array.
+	 *
+	 * @version 2.4.0
+	 * @since   2.4.0
+	 * @return  array
+	 */
+	function alg_checkout_fees_get_countries_sets() {
+		return array(
+			'Africa'                    => __( 'Africa', 'alg-woocommerce-fees' ),
+			'Asia'                      => __( 'Asia', 'alg-woocommerce-fees' ),
+			'Australia-and-Oceania'     => __( 'Australia & Oceania', 'alg-woocommerce-fees' ),
+			'Central-America'           => __( 'Central America', 'alg-woocommerce-fees' ),
+			'EU'                        => __( 'European Union', 'woocommerce' ),
+			'Europe'                    => __( 'Europe', 'woocommerce' ),
+			'Europe-excluding-EU'       => __( 'Europe excluding EU', 'alg-woocommerce-fees' ),
+			'Eurozone'                  => __( 'Eurozone', 'alg-woocommerce-fees' ),
+			'North-America'             => __( 'North America', 'alg-woocommerce-fees' ),
+			'South-America'             => __( 'South America', 'alg-woocommerce-fees' ),
+		);
+	}
+}
+
 if ( ! function_exists( 'alg_checkout_fees_get_countries' ) ) {
 	/**
 	 * Get all countries array.
 	 *
-	 * @return array
+	 * @version 2.4.0
+	 * @return  array
 	 */
 	function alg_checkout_fees_get_countries() {
 		return array(
@@ -260,7 +285,16 @@ if ( ! function_exists( 'alg_checkout_fees_get_countries' ) ) {
 			'WS' => __( 'Western Samoa', 'woocommerce' ),
 			'YE' => __( 'Yemen', 'woocommerce' ),
 			'ZM' => __( 'Zambia', 'woocommerce' ),
-			'ZW' => __( 'Zimbabwe', 'woocommerce' )
+			'ZW' => __( 'Zimbabwe', 'woocommerce' ),
+
+			'FX' => __( 'France, Metropolitan', 'alg-woocommerce-fees' ),
+			'AP' => __( 'African Regional Industrial Property Organization', 'alg-woocommerce-fees' ),
+			'AS' => __( 'American Samoa', 'alg-woocommerce-fees' ),
+			'GU' => __( 'Guam', 'alg-woocommerce-fees' ),
+			'MP' => __( 'Northern Mariana Islands', 'alg-woocommerce-fees' ),
+			'UM' => __( 'United States Minor Outlying Islands', 'alg-woocommerce-fees' ),
+			'PR' => __( 'Puerto Rico', 'alg-woocommerce-fees' ),
+			'VI' => __( 'Virgin Islands, U.S.', 'alg-woocommerce-fees' ),
 		);
 	}
 }

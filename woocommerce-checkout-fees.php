@@ -1,9 +1,9 @@
 <?php
 /*
 Plugin Name: Payment Gateway Based Fees and Discounts for WooCommerce
-Plugin URI: https://wpcodefactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/
+Plugin URI: https://wpfactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/
 Description: WooCommerce Payment Gateways Fees and Discounts.
-Version: 2.3.3
+Version: 2.4.0
 Author: Algoritmika Ltd
 Author URI: http://www.algoritmika.com
 Text Domain: alg-woocommerce-fees
@@ -11,7 +11,7 @@ Domain Path: /langs
 Copyright: © 2018 Algoritmika Ltd.
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
-WC tested up to: 3.2
+WC tested up to: 3.4
 */
 
 // Exit if accessed directly
@@ -42,7 +42,7 @@ if ( ! class_exists( 'Alg_Woocommerce_Checkout_Fees' ) ) :
 /**
  * Main Alg_Woocommerce_Checkout_Fees Class
  *
- * @version 2.3.0
+ * @version 2.4.0
  * @class   Alg_Woocommerce_Checkout_Fees
  */
 final class Alg_Woocommerce_Checkout_Fees {
@@ -53,7 +53,7 @@ final class Alg_Woocommerce_Checkout_Fees {
 	 * @var   string
 	 * @since 2.1.0
 	 */
-	public $version = '2.3.3';
+	public $version = '2.4.0';
 
 	/**
 	 * @var Alg_Woocommerce_Checkout_Fees The single instance of the class
@@ -80,6 +80,7 @@ final class Alg_Woocommerce_Checkout_Fees {
 	 *
 	 * @version 2.2.2
 	 * @access  public
+	 * @todo    [now] clean up
 	 */
 	function __construct() {
 
@@ -105,7 +106,7 @@ final class Alg_Woocommerce_Checkout_Fees {
 	 *
 	 * @version 2.2.2
 	 * @since   2.2.2
-	 * @todo    rewrite with direct DB query
+	 * @todo    [dev] rewrite with direct DB query
 	 */
 	function maybe_delete_all_plugin_data() {
 		if ( isset( $_GET['alg_woocommerce_checkout_fees_delete_all_data'] ) ) {
@@ -171,7 +172,7 @@ final class Alg_Woocommerce_Checkout_Fees {
 	/**
 	 * Show action links on the plugin screen
 	 *
-	 * @version 2.2.2
+	 * @version 2.4.0
 	 * @param   mixed $links
 	 * @return  array
 	 */
@@ -179,7 +180,7 @@ final class Alg_Woocommerce_Checkout_Fees {
 		$custom_links = array();
 		$custom_links[] = '<a href="' . admin_url( 'admin.php?page=wc-settings&tab=alg_checkout_fees' ) . '">' . __( 'Settings', 'woocommerce' ) . '</a>';
 		if ( 'woocommerce-checkout-fees.php' === basename( __FILE__ ) ) {
-			$custom_links[] = '<a href="https://wpcodefactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/">' .
+			$custom_links[] = '<a href="https://wpfactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/">' .
 				__( 'Unlock All', 'alg-woocommerce-fees' ) . '</a>';
 		}
 		return array_merge( $custom_links, $links );
@@ -188,13 +189,14 @@ final class Alg_Woocommerce_Checkout_Fees {
 	/**
 	 * Include required core files used in admin and on the frontend.
 	 *
-	 * @version 2.3.0
+	 * @version 2.4.0
 	 */
 	function includes() {
 		// Settings
 		$this->general_settings = array();
-		$this->general_settings[] = require_once( 'includes/admin/class-wc-checkout-fees-settings-general.php' );
-		$this->general_settings[] = require_once( 'includes/admin/class-wc-checkout-fees-settings-gateways.php' );
+		$this->general_settings['general']  = require_once( 'includes/admin/class-wc-checkout-fees-settings-general.php' );
+		$this->general_settings['info']     = require_once( 'includes/admin/class-wc-checkout-fees-settings-info.php' );
+		$this->general_settings['gateways'] = require_once( 'includes/admin/class-wc-checkout-fees-settings-gateways.php' );
 		if ( is_admin() && get_option( 'alg_woocommerce_checkout_fees_version', '' ) !== $this->version ) {
 			foreach ( $this->general_settings as $section ) {
 				foreach ( $section->get_settings() as $value ) {

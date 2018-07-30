@@ -29,7 +29,7 @@ class Alg_WC_Settings_Checkout_Fees extends WC_Settings_Page {
 	/**
 	 * get_settings.
 	 */
-	public function get_settings() {
+	function get_settings() {
 		global $current_section;
 		$the_current_section = ( '' != $current_section ) ? $current_section : 'general';
 		return apply_filters( 'woocommerce_get_settings_' . $this->id . '_' . $the_current_section, array() );
@@ -41,7 +41,7 @@ class Alg_WC_Settings_Checkout_Fees extends WC_Settings_Page {
 	 * @version 2.0.2
 	 * @since   2.0.0
 	 */
-	public function output_sections() {
+	function output_sections() {
 		global $current_section;
 
 		$the_current_section = ( '' != $current_section ) ? $current_section : 'general';

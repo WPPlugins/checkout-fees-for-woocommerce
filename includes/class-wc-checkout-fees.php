@@ -2,7 +2,7 @@
 /**
  * Checkout Fees for WooCommerce
  *
- * @version 2.3.2
+ * @version 2.4.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -32,8 +32,8 @@ class Alg_WC_Checkout_Fees {
 	/**
 	 * Constructor.
 	 *
-	 * @version 2.3.0
-	 * @todo    per product - bulk settings editor
+	 * @version 2.4.0
+	 * @todo    [feature] per product - bulk settings editor
 	 */
 	function __construct() {
 		if ( 'yes' === get_option( 'alg_woocommerce_checkout_fees_enabled' ) ) {
@@ -41,8 +41,9 @@ class Alg_WC_Checkout_Fees {
 			add_action( 'wp_enqueue_scripts' ,             array( $this, 'enqueue_checkout_script' ) );
 			add_action( 'init',                            array( $this, 'register_script' ) );
 			require_once( 'class-wc-checkout-fees-info.php' );
-			$this->args_manager = require_once( 'class-wc-checkout-fees-args.php' );
+			$this->args_manager  = require_once( 'class-wc-checkout-fees-args.php' );
 			$this->base_currency = get_option( 'woocommerce_currency' );
+			$this->do_merge_fees = ( 'yes' === get_option( 'alg_woocommerce_checkout_fees_merge_all_fees', 'no' ) );
 		}
 	}
 
@@ -98,20 +99,63 @@ class Alg_WC_Checkout_Fees {
 	 *
 	 * global fees only
 	 *
-	 * @version 2.2.0
+	 * @version 2.4.0
 	 * @since   2.0.0
+	 * @todo    [dev] when `( '' != $fee_num )` - it should also be applied to "info"
 	 */
-	function check_countries( $current_gateway ) {
+	function check_countries( $current_gateway, $fee_num = '' ) {
+		if ( '' != $fee_num ) {
+			$fee_num = $fee_num . '_';
+		}
 		$customer_country = ( version_compare( get_option( 'woocommerce_version', null ), '3.0.0', '<' ) ? WC()->customer->get_country() : WC()->customer->get_billing_country() );
-		$include_countries = get_option( 'alg_gateways_fees_countries_include_' . $current_gateway, '' );
+		$include_countries = $this->replace_country_sets( get_option( 'alg_gateways_fees_countries_include_' . $fee_num . $current_gateway, '' ) );
 		if ( ! empty( $include_countries ) && ! in_array( $customer_country, $include_countries ) ) {
 			return false;
 		}
-		$exclude_countries = get_option( 'alg_gateways_fees_countries_exclude_' . $current_gateway, '' );
+		$exclude_countries = $this->replace_country_sets( get_option( 'alg_gateways_fees_countries_exclude_' . $fee_num . $current_gateway, '' ) );
 		if ( ! empty( $exclude_countries ) && in_array( $customer_country, $exclude_countries ) ) {
 			return false;
 		}
 		return true;
+	}
+
+	/**
+	 * replace_country_sets.
+	 *
+	 * @version 2.4.0
+	 * @since   2.4.0
+	 */
+	function replace_country_sets( $countries ) {
+		if ( ! empty( $countries ) ) {
+			foreach ( $this->get_country_sets() as $id => $set ) {
+				if ( in_array( $id, $countries ) ) {
+					$countries = array_merge( $countries, $set );
+				}
+			}
+		}
+		return $countries;
+	}
+
+	/**
+	 * get_country_sets.
+	 *
+	 * @version 2.4.0
+	 * @since   2.4.0
+	 * @todo    [dev] move this function to another file
+	 */
+	function get_country_sets() {
+		return array(
+			'EU'                        => array( 'AT', 'BE', 'BG', 'CY', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FR', 'GB', 'GR', 'HU', 'HR', 'IE', 'IT', 'LT', 'LU', 'LV', 'MT', 'NL', 'PL', 'PT', 'RO', 'SE', 'SI', 'SK' ),
+			'Europe'                    => array( 'AD', 'AL', 'AT', 'AX', 'BA', 'BE', 'BG', 'BY', 'CH', 'CZ', 'DE', 'DK', 'EE', 'ES', 'FI', 'FO', 'FR', 'FX', 'GB', 'GG', 'GI', 'GR', 'HR', 'HU', 'IE', 'IM', 'IS', 'IT', 'JE', 'LI', 'LT', 'LU', 'LV', 'MC', 'MD', 'ME', 'MK', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'RS', 'RU', 'SE', 'SI', 'SJ', 'SK', 'SM', 'TR', 'UA', 'VA' ),
+			'Europe-excluding-EU'       => array( 'AD', 'AL', 'AX', 'BA', 'BY', 'CH', 'FO', 'FX', 'GG', 'GI', 'IM', 'IS', 'JE', 'LI', 'MC', 'MD', 'ME', 'MK', 'NO', 'RS', 'RU', 'SJ', 'SM', 'TR', 'UA', 'VA' ),
+			'Eurozone'                  => array( 'AD', 'AT', 'BE', 'CY', 'EE', 'FI', 'FR', 'DE', 'GR', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'MC', 'NL', 'PT', 'SM', 'SI', 'SK', 'ES', 'VA' ),
+			'Africa'                    => array( 'AO', 'BF', 'BI', 'BJ', 'BW', 'CD', 'CF', 'CG', 'CI', 'CM', 'CV', 'DJ', 'DZ', 'EG', 'EH', 'ER', 'ET', 'GA', 'GH', 'GM', 'GN', 'GQ', 'GW', 'YT', 'KE', 'KM', 'LY', 'LR', 'LS', 'MA', 'MG', 'ML', 'MR', 'MU', 'MW', 'MZ', 'NA', 'NE', 'NG', 'RE', 'RW', 'SC', 'SD', 'SH', 'SL', 'SN', 'SO', 'ST', 'SZ', 'TD', 'TG', 'TN', 'TZ', 'UG', 'ZA', 'ZM', 'ZW' ),
+			'Asia'                      => array( 'AE', 'AF', 'AM', 'AP', 'AZ', 'BD', 'BH', 'BN', 'BT', 'CC', 'CY', 'CN', 'CX', 'GE', 'HK', 'ID', 'IL', 'IN', 'IO', 'IQ', 'IR', 'YE', 'JO', 'JP', 'KG', 'KH', 'KP', 'KR', 'KW', 'KZ', 'LA', 'LB', 'LK', 'MY', 'MM', 'MN', 'MO', 'MV', 'NP', 'OM', 'PH', 'PK', 'PS', 'QA', 'SA', 'SG', 'SY', 'TH', 'TJ', 'TL', 'TM', 'TW', 'UZ', 'VN' ),
+			'Australia-and-Oceania'     => array( 'AS', 'AU', 'CK', 'FJ', 'FM', 'GU', 'KI', 'MH', 'MP', 'NC', 'NF', 'NR', 'NU', 'NZ', 'PF', 'PG', 'PN', 'PW', 'SB', 'TK', 'TO', 'TV', 'UM', 'VU', 'WF', 'WS' ),
+			'Central-America'           => array( 'AG', 'AI', 'AN', 'AW', 'BB', 'BL', 'BM', 'BS', 'BZ', 'CR', 'CU', 'DM', 'DO', 'GD', 'GL', 'GP', 'GT', 'HN', 'HT', 'JM', 'KY', 'KN', 'LC', 'MF', 'MQ', 'MS', 'NI', 'PA', 'PM', 'PR', 'SV', 'TC', 'TT', 'VC', 'VG', 'VI' ),
+			'North-America'             => array( 'CA', 'MX', 'US' ),
+			'South-America'             => array( 'AR', 'BO', 'BR', 'CL', 'CO', 'EC', 'FK', 'GF', 'GY', 'PE', 'PY', 'SR', 'UY', 'VE' ),
+		);
 	}
 
 	/**
@@ -140,9 +184,29 @@ class Alg_WC_Checkout_Fees {
 	}
 
 	/**
+	 * get_current_gateway.
+	 *
+	 * @version 2.4.0
+	 * @since   2.4.0
+	 * @todo    [dev] (maybe) return `false` instead of fallback gateway
+	 */
+	function get_current_gateway() {
+		$current_gateway = WC()->session->chosen_payment_method;
+		if ( '' == $current_gateway ) {
+			$current_gateway = get_option( 'woocommerce_default_gateway', '' );
+			if ( '' == $current_gateway ) {
+				$available_gateways = WC()->payment_gateways->get_available_payment_gateways();
+				$current_gateway = current( $available_gateways );
+				$current_gateway = isset( $current_gateway->id ) ? $current_gateway->id : '';
+			}
+		}
+		return $current_gateway;
+	}
+
+	/**
 	 * add_gateways_fees.
 	 *
-	 * @version 2.3.2
+	 * @version 2.4.0
 	 */
 	function add_gateways_fees( $the_cart ) {
 
@@ -160,20 +224,13 @@ class Alg_WC_Checkout_Fees {
 			return;
 		}
 
-		global $woocommerce;
-
-		// Get current gateway
-		$current_gateway = $woocommerce->session->chosen_payment_method;
-		$available_gateways = WC()->payment_gateways->get_available_payment_gateways();
-		if ( ! array_key_exists( $current_gateway, $available_gateways ) ) {
-			$current_gateway = get_option( 'woocommerce_default_gateway', '' );
-			if ( '' == $current_gateway ) {
-				$current_gateway = current( $available_gateways );
-				$current_gateway = isset( $current_gateway->id ) ? $current_gateway->id : '';
-			}
-		}
+		$current_gateway = $this->get_current_gateway();
 
 		$this->get_max_ranges();
+
+		if ( $this->do_merge_fees ) {
+			$this->fees = array();
+		}
 
 		// Add fee - globally
 		// Checking country
@@ -188,6 +245,53 @@ class Alg_WC_Checkout_Fees {
 			foreach ( WC()->cart->get_cart() as $cart_item_key => $values ) {
 				$args = $this->args_manager->get_the_args_local( $current_gateway, $values['product_id'], $values['variation_id'], $values['quantity'] );
 				$this->maybe_add_cart_fee( $args );
+			}
+		}
+
+		// Add fee - "super" global
+		if ( 'yes' === get_option( 'alg_woocommerce_checkout_fees_global_fee_enabled', 'no' ) ) {
+			$do_add = true;
+			if ( 'yes' === get_option( 'alg_woocommerce_checkout_fees_global_fee_as_extra_enabled', 'no' ) ) {
+				$current_fees = ( $this->do_merge_fees ? $this->fees : WC()->cart->get_fees() );
+				if ( empty( $current_fees ) ) {
+					$do_add = false;
+				}
+			}
+			if ( $do_add ) {
+				$gateways_excl = get_option( 'alg_woocommerce_checkout_fees_global_fee_gateways_excl', '' );
+				if ( ! empty( $gateways_excl ) && in_array( $current_gateway, $gateways_excl ) ) {
+					$do_add = false;
+				}
+			}
+			if ( $do_add ) {
+				if ( $this->do_merge_fees ) {
+					$this->fees[] = array(
+						'title'     => get_option( 'alg_woocommerce_checkout_fees_global_fee_title', '' ),
+						'value'     => get_option( 'alg_woocommerce_checkout_fees_global_fee_value', 0 ),
+						'taxable'   => false,
+						'tax_class' => '',
+					);
+				} else {
+					WC()->cart->add_fee(
+						get_option( 'alg_woocommerce_checkout_fees_global_fee_title', '' ),
+						get_option( 'alg_woocommerce_checkout_fees_global_fee_value', 0 )
+					);
+				}
+			}
+		}
+
+		// Maybe merge
+		if ( $this->do_merge_fees && ! empty( $this->fees ) ) {
+			$merged_fee = array();
+			foreach ( $this->fees as $fee ) {
+				if ( empty( $merged_fee ) ) {
+					$merged_fee = $fee;
+				} else {
+					$merged_fee['value'] += $fee['value'];
+				}
+			}
+			if ( ! empty( $merged_fee ) ) {
+				WC()->cart->add_fee( $merged_fee['title'], $merged_fee['value'], $merged_fee['taxable'], $merged_fee['tax_class'] );
 			}
 		}
 	}
@@ -428,7 +532,7 @@ class Alg_WC_Checkout_Fees {
 	 /**
 	 * get_the_fee.
 	 *
-	 * @version 2.3.2
+	 * @version 2.4.0
 	 * @since   1.2.0
 	 */
 	function get_the_fee( $args, $fee_num, $total_in_cart = 0, $is_info_only = false, $info_product_id = 0 ) {
@@ -456,7 +560,7 @@ class Alg_WC_Checkout_Fees {
 						if ( ! $is_info_only && /* 0 == $product_id && */ 'global' === $fee_scope ) {
 							$total_in_cart = $this->get_sum_for_fee_by_included_and_excluded_cats( $total_in_cart, 'fee_1', $current_gateway );
 						}
-						if ( $is_info_only || $this->do_apply_fees_by_coupons( $coupons_rule ) ) {
+						if ( $is_info_only || ( $this->do_apply_fees_by_coupons( $coupons_rule ) && ( 'local' === $fee_scope || $this->check_countries( $current_gateway, 'fee_1' ) ) ) ) {
 							$final_fee_to_add = $this->calculate_the_fee( $args, $final_fee_to_add, $total_in_cart, 'fee_1' );
 						}
 					}
@@ -466,7 +570,7 @@ class Alg_WC_Checkout_Fees {
 						if ( ! $is_info_only && /* 0 == $product_id && */ 'global' === $fee_scope ) {
 							$total_in_cart = $this->get_sum_for_fee_by_included_and_excluded_cats( $total_in_cart, 'fee_2', $current_gateway );
 						}
-						if ( $is_info_only || $this->do_apply_fees_by_coupons( $coupons_rule_2 ) ) {
+						if ( $is_info_only || ( $this->do_apply_fees_by_coupons( $coupons_rule_2 ) && ( 'local' === $fee_scope || $this->check_countries( $current_gateway, 'fee_2' ) ) ) ) {
 							$final_fee_to_add = $this->calculate_the_fee( $args, $final_fee_to_add, $total_in_cart, 'fee_2' );
 						}
 					}
@@ -511,7 +615,7 @@ class Alg_WC_Checkout_Fees {
 	/**
 	 * maybe_add_cart_fee.
 	 *
-	 * @version 2.3.2
+	 * @version 2.4.0
 	 * @since   1.1.0
 	 */
 	function maybe_add_cart_fee( $args ) {
@@ -525,20 +629,38 @@ class Alg_WC_Checkout_Fees {
 		}
 		if ( 0 != $final_fee_to_add || 0 != $final_fee_to_add_2 ) {
 			global $woocommerce;
-			$taxable = ( 'yes' === $is_taxable ) ? true : false;
+			$taxable = ( 'yes' === $is_taxable );
 			$tax_class_name = '';
 			if ( $taxable ) {
 				$tax_class_names = array_merge( array( '' ), WC_Tax::get_tax_classes() );
-				$tax_class_name = ( isset( $tax_class_names[ $tax_class_id ] ) ? $tax_class_names[ $tax_class_id ] : '' );
+				$tax_class_name  = ( isset( $tax_class_names[ $tax_class_id ] ) ? $tax_class_names[ $tax_class_id ] : '' );
 			}
 			$fees = $woocommerce->cart->get_fees();
 			if ( 0 != $final_fee_to_add ) {
-				$fee_text = $this->recheck_fee_title( $fee_text, $fees );
-				$woocommerce->cart->add_fee( $fee_text, $final_fee_to_add, $taxable, $tax_class_name );
+				if ( $this->do_merge_fees ) {
+					$this->fees[] = array(
+						'title'     => $fee_text,
+						'value'     => $final_fee_to_add,
+						'taxable'   => $taxable,
+						'tax_class' => $tax_class_name,
+					);
+				} else {
+					$fee_text = $this->recheck_fee_title( $fee_text, $fees );
+					$woocommerce->cart->add_fee( $fee_text, $final_fee_to_add, $taxable, $tax_class_name );
+				}
 			}
 			if ( 0 != $final_fee_to_add_2 ) {
-				$fee_text_2 = $this->recheck_fee_title( $fee_text_2, $fees );
-				$woocommerce->cart->add_fee( $fee_text_2, $final_fee_to_add_2, $taxable, $tax_class_name );
+				if ( $this->do_merge_fees ) {
+					$this->fees[] = array(
+						'title'     => $fee_text_2,
+						'value'     => $final_fee_to_add_2,
+						'taxable'   => $taxable,
+						'tax_class' => $tax_class_name,
+					);
+				} else {
+					$fee_text_2 = $this->recheck_fee_title( $fee_text_2, $fees );
+					$woocommerce->cart->add_fee( $fee_text_2, $final_fee_to_add_2, $taxable, $tax_class_name );
+				}
 			}
 		}
 	}

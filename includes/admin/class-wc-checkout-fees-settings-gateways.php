@@ -2,7 +2,7 @@
 /**
  * Checkout Fees for WooCommerce - Gateways Section(s) Settings
  *
- * @version 2.3.3
+ * @version 2.4.0
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -18,11 +18,7 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 	 *
 	 * @version 1.2.0
 	 */
-	public function __construct() {
-
-//		$this->id   = 'gateways';
-//		$this->desc = __( 'Gateways', 'alg-woocommerce-fees' );
-
+	function __construct() {
 		add_filter( 'wp_loaded',                                  array( $this, 'add_gateway_fees_settings_hook' ) );
 		add_filter( 'woocommerce_get_sections_alg_checkout_fees', array( $this, 'settings_section' ) );
 	}
@@ -54,12 +50,14 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 
 	/**
 	 * settings_section.
+	 *
+	 * @version 2.4.0
 	 */
 	function settings_section( $sections ) {
 		global $woocommerce;
 		$available_gateways = $woocommerce->payment_gateways->payment_gateways();
 		foreach ( $available_gateways as $key => $gateway ) {
-			$sections[ $key ] = $gateway->title;
+			$sections[ $key ] = '<span style="color:#ff9800;">' . $gateway->title . '</span>';
 		}
 		return $sections;
 	}
@@ -67,7 +65,7 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 	/**
 	 * add_gateway_fees_settings.
 	 *
-	 * @version 2.3.0
+	 * @version 2.4.0
 	 */
 	function add_gateway_fees_settings() {
 
@@ -80,7 +78,7 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 		$gateway = $available_gateways[ $key ];
 
 		// Countries
-		$countries = alg_checkout_fees_get_countries();
+		$countries = array_merge( alg_checkout_fees_get_countries_sets(), alg_checkout_fees_get_countries() );
 
 		// Cats
 		$product_cats = array();
@@ -184,19 +182,51 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 			),
 
 			array(
+				'title'     => __( 'Customer Countries', 'alg-woocommerce-fees' ),
+				'desc'      => __( 'Countries to include.', 'alg-woocommerce-fees' ) .
+					apply_filters(
+						'alg_wc_checkout_fees_option',
+						' '
+						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpfactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
+					),
+				'desc_tip'  => __( 'Fee (or discount) will only be added if customer\'s country is in the list. Leave blank to disable.', 'alg-woocommerce-fees' ),
+				'id'        => 'alg_gateways_fees_countries_include_fee_1_' . $key,
+				'default'   => '',
+				'type'      => 'multiselect',
+				'class'     => 'chosen_select',
+				'options'   => $countries,
+				'custom_attributes' => apply_filters( 'alg_wc_checkout_fees_option', array( 'disabled' => 'disabled' ) ),
+			),
+
+			array(
+				'desc'      => __( 'Countries to exclude.', 'alg-woocommerce-fees' ) .
+					apply_filters(
+						'alg_wc_checkout_fees_option',
+						' '
+						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpfactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
+					),
+				'desc_tip'  => __( 'Fee (or discount) will only be added if customer\'s country is NOT in the list. Leave blank to disable.', 'alg-woocommerce-fees' ),
+				'id'        => 'alg_gateways_fees_countries_exclude_fee_1_' . $key,
+				'default'   => '',
+				'type'      => 'multiselect',
+				'class'     => 'chosen_select',
+				'options'   => $countries,
+				'custom_attributes' => apply_filters( 'alg_wc_checkout_fees_option', array( 'disabled' => 'disabled' ) ),
+			),
+
+			array(
 				'title'     => __( 'Product Categories', 'alg-woocommerce-fees' ),
 				'desc'      => __( 'Categories to include.', 'alg-woocommerce-fees' ) .
 					apply_filters(
 						'alg_wc_checkout_fees_option',
 						' '
-						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpcodefactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
+						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpfactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
 					),
 				'desc_tip'  => __( 'Fee (or discount) will only be added if product of selected category(-ies) is in the cart. Leave blank to disable.', 'alg-woocommerce-fees' ),
 				'id'        => 'alg_gateways_fees_cats_include_' . $key,
 				'default'   => '',
 				'type'      => 'multiselect',
 				'class'     => 'chosen_select',
-				'css'       => 'width: 450px;',
 				'options'   => $product_cats,
 				'custom_attributes' => apply_filters( 'alg_wc_checkout_fees_option', array( 'disabled' => 'disabled' ) ),
 			),
@@ -206,14 +236,13 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 					apply_filters(
 						'alg_wc_checkout_fees_option',
 						' '
-						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpcodefactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
+						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpfactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
 					),
 				'desc_tip'  => __( 'Fee (or discount) will only be added if NO product of selected category(-ies) is in the cart. Leave blank to disable.', 'alg-woocommerce-fees' ),
 				'id'        => 'alg_gateways_fees_cats_exclude_' . $key,
 				'default'   => '',
 				'type'      => 'multiselect',
 				'class'     => 'chosen_select',
-				'css'       => 'width: 450px;',
 				'options'   => $product_cats,
 				'custom_attributes' => apply_filters( 'alg_wc_checkout_fees_option', array( 'disabled' => 'disabled' ) ),
 			),
@@ -294,19 +323,51 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 			),
 
 			array(
+				'title'     => __( 'Customer Countries', 'alg-woocommerce-fees' ),
+				'desc'      => __( 'Countries to include.', 'alg-woocommerce-fees' ) .
+					apply_filters(
+						'alg_wc_checkout_fees_option',
+						' '
+						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpfactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
+					),
+				'desc_tip'  => __( 'Fee (or discount) will only be added if customer\'s country is in the list. Leave blank to disable.', 'alg-woocommerce-fees' ),
+				'id'        => 'alg_gateways_fees_countries_include_fee_2_' . $key,
+				'default'   => '',
+				'type'      => 'multiselect',
+				'class'     => 'chosen_select',
+				'options'   => $countries,
+				'custom_attributes' => apply_filters( 'alg_wc_checkout_fees_option', array( 'disabled' => 'disabled' ) ),
+			),
+
+			array(
+				'desc'      => __( 'Countries to exclude.', 'alg-woocommerce-fees' ) .
+					apply_filters(
+						'alg_wc_checkout_fees_option',
+						' '
+						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpfactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
+					),
+				'desc_tip'  => __( 'Fee (or discount) will only be added if customer\'s country is NOT in the list. Leave blank to disable.', 'alg-woocommerce-fees' ),
+				'id'        => 'alg_gateways_fees_countries_exclude_fee_2_' . $key,
+				'default'   => '',
+				'type'      => 'multiselect',
+				'class'     => 'chosen_select',
+				'options'   => $countries,
+				'custom_attributes' => apply_filters( 'alg_wc_checkout_fees_option', array( 'disabled' => 'disabled' ) ),
+			),
+
+			array(
 				'title'     => __( 'Product Categories', 'alg-woocommerce-fees' ),
 				'desc'      => __( 'Categories to include.', 'alg-woocommerce-fees' ) .
 					apply_filters(
 						'alg_wc_checkout_fees_option',
 						' '
-						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpcodefactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
+						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpfactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
 					),
 				'desc_tip'  => __( 'Fee (or discount) will only be added if product of selected category(-ies) is in the cart. Leave blank to disable.', 'alg-woocommerce-fees' ),
 				'id'        => 'alg_gateways_fees_cats_include_fee_2_' . $key,
 				'default'   => get_option( 'alg_gateways_fees_cats_include_' . $key, '' ),
 				'type'      => 'multiselect',
 				'class'     => 'chosen_select',
-				'css'       => 'width: 450px;',
 				'options'   => $product_cats,
 				'custom_attributes' => apply_filters( 'alg_wc_checkout_fees_option', array( 'disabled' => 'disabled' ) ),
 			),
@@ -316,14 +377,13 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 					apply_filters(
 						'alg_wc_checkout_fees_option',
 						' '
-						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpcodefactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
+						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpfactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
 					),
 				'desc_tip'  => __( 'Fee (or discount) will only be added if NO product of selected category(-ies) is in the cart. Leave blank to disable.', 'alg-woocommerce-fees' ),
 				'id'        => 'alg_gateways_fees_cats_exclude_fee_2_' . $key,
 				'default'   => get_option( 'alg_gateways_fees_cats_exclude_' . $key, '' ),
 				'type'      => 'multiselect',
 				'class'     => 'chosen_select',
-				'css'       => 'width: 450px;',
 				'options'   => $product_cats,
 				'custom_attributes' => apply_filters( 'alg_wc_checkout_fees_option', array( 'disabled' => 'disabled' ) ),
 			),
@@ -368,7 +428,6 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 			),
 
 			array(
-				'title'     => __( '', 'alg-woocommerce-fees' ),
 				'desc'      => __( 'If rounding is enabled, set precision here.', 'alg-woocommerce-fees' ),
 				'id'        => 'alg_gateways_fees_round_precision_' . $key,
 				'default'   => 0,
@@ -385,7 +444,6 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 			),
 
 			array(
-				'title'     => __( '', 'alg-woocommerce-fees' ),
 				'desc'      => __( 'Tax Class (only if Taxable selected).', 'alg-woocommerce-fees' ),
 				'id'        => 'alg_gateways_fees_tax_class_id_' . $key,
 				'default'   => '',
@@ -415,32 +473,31 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 					apply_filters(
 						'alg_wc_checkout_fees_option',
 						' '
-						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpcodefactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
+						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpfactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
 					),
-				'desc_tip'  => __( 'Fee (or discount) will only be added if customer\'s country is in the list. Leave blank to disable.', 'alg-woocommerce-fees' ),
+				'desc_tip'  => __( 'Fee (or discount) will only be added if customer\'s country is in the list. Leave blank to disable.', 'alg-woocommerce-fees' ) . ' ' .
+					__( 'This is applied to both main and additional fees. Alternatively you can also set customer countries for each fee individually.', 'alg-woocommerce-fees' ),
 				'id'        => 'alg_gateways_fees_countries_include_' . $key,
 				'default'   => '',
 				'type'      => 'multiselect',
 				'class'     => 'chosen_select',
-				'css'       => 'width: 450px;',
 				'options'   => $countries,
 				'custom_attributes' => apply_filters( 'alg_wc_checkout_fees_option', array( 'disabled' => 'disabled' ) ),
 			),
 
 			array(
-				'title'     => __( '', 'alg-woocommerce-fees' ),
 				'desc'      => __( 'Countries to exclude.', 'alg-woocommerce-fees' ) .
 					apply_filters(
 						'alg_wc_checkout_fees_option',
 						' '
-						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpcodefactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
+						. sprintf( __( 'Get <a target="_blank" href="%s">Payment Gateway Based Fees and Discounts for WooCommerce plugin page</a> to change value.', 'alg-woocommerce-fees' ), 'https://wpfactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
 					),
-				'desc_tip'  => __( 'Fee (or discount) will only be added if customer\'s country is NOT in the list. Leave blank to disable.', 'alg-woocommerce-fees' ),
+				'desc_tip'  => __( 'Fee (or discount) will only be added if customer\'s country is NOT in the list. Leave blank to disable.', 'alg-woocommerce-fees' ) . ' ' .
+					__( 'This is applied to both main and additional fees. Alternatively you can also set customer countries for each fee individually.', 'alg-woocommerce-fees' ),
 				'id'        => 'alg_gateways_fees_countries_exclude_' . $key,
 				'default'   => '',
 				'type'      => 'multiselect',
 				'class'     => 'chosen_select',
-				'css'       => 'width: 450px;',
 				'options'   => $countries,
 				'custom_attributes' => apply_filters( 'alg_wc_checkout_fees_option', array( 'disabled' => 'disabled' ) ),
 			),
