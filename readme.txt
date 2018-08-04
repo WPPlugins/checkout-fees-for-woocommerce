@@ -1,9 +1,9 @@
 === Payment Gateway Based Fees and Discounts for WooCommerce ===
 Contributors: algoritmika, anbinder
-Tags: woocommerce, woo commerce, payment, gateway, fee, discount, algoritmika
+Tags: woocommerce, woo commerce, payment, gateway, fee, discount
 Requires at least: 4.4
 Tested up to: 4.9
-Stable tag: 2.4.1
+Stable tag: 2.5.0
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -51,12 +51,15 @@ Plugin requires **minimum setup**: after enabling the fee/discount for selected 
 
 == Changelog ==
 
-= 2.4.1 - 06/08/2018 =
-* Dev - Update notice for upcoming v2.5 added.
+= 2.5.0 - 04/08/2018 =
+* Dev - Major code refactoring and clean up. Main plugin file and POT file renamed.
+* Dev - Admin settings restyled and descriptions updated.
+* Dev - "Reset section settings" options added.
+* Dev - Raw input now allowed in all "Info" section templates.
 
 = 2.4.0 - 30/07/2018 =
-* Feature - "Merge All Fees" added to "General" section.
-* Feature - "Global Extra Fee" added to "General" section.
+* Dev - "Merge All Fees" added to "General" section.
+* Dev - "Global Extra Fee" added to "General" section.
 * Dev - Current (i.e. chosen) payment gateway function rewritten (fixes the issue with "zipMoney" payment gateway).
 * Dev - "Customer Countries" options added to both fees separately.
 * Dev - "Europe", "European Union", "Europe excluding EU", "Eurozone", "Africa", "Asia", "Australia and Oceania", "Central America", "North America" and "South America" added as country selection.
@@ -103,16 +106,16 @@ Plugin requires **minimum setup**: after enabling the fee/discount for selected 
 * Dev - WooCommerce 3.x.x compatibility - Deprecated `get_country()` notice fixed.
 * Dev - "Add Taxes" option added for both global and per product fees.
 * Dev - `load_plugin_textdomain()` moved from `init` hook to constructor.
-* Tweak - Plugin header updated ("Text Domain" and "Domain Path" added).
-* Tweak - Plugin link updated from <a href="http://coder.fm">http://coder.fm</a> to <a href="https://wpcodefactory.com">https://wpcodefactory.com</a>.
+* Dev - Plugin header updated ("Text Domain" and "Domain Path" added).
+* Dev - Plugin link updated from <a href="http://coder.fm">http://coder.fm</a> to <a href="https://wpcodefactory.com">https://wpcodefactory.com</a>.
 
 = 2.1.1 - 04/10/2016 =
 * Fix - Bug when local and global fees have same title, fixed.
+* Fix - Categories restrictions wrongly applied to per product fees, fixed.
 * Dev - "Max Range Options" options section added to "General" settings.
 * Dev - "Override Global Fee" (main and additional) option added to per product settings.
 * Dev - "Minimum Fee Value", "Maximum Fee Value", "Minimum Additional Fee Value" and "Maximum Additional Fee Value" options added to both local and global fees.
-* Fix - Categories restrictions wrongly applied to per product fees, fixed.
-* Tweak - "Minimum Cart Amount" and "Maximum Cart Amount" options title modified.
+* Dev - "Minimum Cart Amount" and "Maximum Cart Amount" options title modified.
 
 = 2.1.0 - 20/08/2016 =
 * Fix - Tax bug fixed when "Categories to include - Calculation type" is equal to "Only for selected products".
@@ -121,24 +124,25 @@ Plugin requires **minimum setup**: after enabling the fee/discount for selected 
 * Dev - "Categories to exclude - Calculation type." option added.
 * Dev - "Categories to include (additional fee)." and "Categories to exclude (additional fee)." options added.
 * Dev - Version system added.
-* Tweak - Author changed.
-* Tweak - Plugin renamed.
+* Dev - Author changed.
+* Dev - Plugin renamed.
 
 = 2.0.2 - 06/08/2016 =
+* Fix - `sanitize_title()` added to `add_gateway_fees_settings_hook()` and removed from `output_sections()`.
 * Dev - Multisite support added.
 * Dev - "Variable Products Info" option added.
 * Dev - "Categories to include - Calculation type" option added to global fees.
-* Fix - `sanitize_title()` added to `add_gateway_fees_settings_hook()` and removed from `output_sections()`.
 * Dev - Language (POT) file added.
-* Tweak - Author changed.
+* Dev - Author changed.
 
 = 2.0.1 - 10/03/2016 =
 * Fix - Additional checks in `add_gateway_fees_settings_hook()`.
 
 = 2.0.0 - 01/03/2016 =
-* Dev - `%product_title%`, `%product_variation_atts%` added.
 * Fix - Checked tab in admin per product fees is marked now.
 * Fix - Info on Single Product bugs fixed: for variable products; for percent fees.
+* Fix - "General" section in admin settings menu is marked bold by default.
+* Dev - `%product_title%`, `%product_variation_atts%` added.
 * Dev - Info on Single Product - `[alg_show_checkout_fees_full_info]` and `[alg_show_checkout_fees_lowest_price_info]` shortcodes added.
 * Dev - Info on Single Product - Lowest Price Info on Single Product Page added.
 * Dev - Info on Single Product - `%gateway_fee_title%` and `%gateway_fee_value%` removed from info.
@@ -151,7 +155,6 @@ Plugin requires **minimum setup**: after enabling the fee/discount for selected 
 * Dev - Compatibility with "Aelia Currency Switcher for WooCommerce" plugin added (for fixed fees; for percent fees compatibility was already there).
 * Dev - "Fee Calculation (for Fixed Fees)" options (once / by product quantity) added to per product fees.
 * Dev - "Fee Calculation (for Percent Fees)" options (for all cart / by product) added to per product fees.
-* Fix - "General" section in admin settings menu is marked bold by default.
 
 = 1.3.0 - 27/10/2015 =
 * Dev - Second optional fee added.

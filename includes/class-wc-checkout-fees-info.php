@@ -2,7 +2,7 @@
 /**
  * Checkout Fees for WooCommerce - Info
  *
- * @version 2.3.2
+ * @version 2.5.0
  * @since   2.3.0
  * @author  Algoritmika Ltd.
  */
@@ -16,22 +16,22 @@ class Alg_WC_Checkout_Fees_Info {
 	/**
 	 * Constructor.
 	 *
-	 * @version 2.3.0
+	 * @version 2.5.0
 	 * @since   2.3.0
 	 */
 	function __construct() {
-		if ( 'yes' === get_option( 'alg_woocommerce_checkout_fees_info_enabled' ) ) {
+		if ( 'yes' === get_option( 'alg_woocommerce_checkout_fees_info_enabled', 'no' ) ) {
 			add_action(
-				get_option( 'alg_woocommerce_checkout_fees_info_hook' ),
+				get_option( 'alg_woocommerce_checkout_fees_info_hook', 'woocommerce_single_product_summary' ),
 				array( $this, 'show_checkout_fees_full_info' ),
-				get_option( 'alg_woocommerce_checkout_fees_info_hook_priority' )
+				get_option( 'alg_woocommerce_checkout_fees_info_hook_priority', 20 )
 			);
 		}
-		if ( 'yes' === get_option( 'alg_woocommerce_checkout_fees_lowest_price_info_enabled' ) ) {
+		if ( 'yes' === get_option( 'alg_woocommerce_checkout_fees_lowest_price_info_enabled', 'no' ) ) {
 			add_action(
-				get_option( 'alg_woocommerce_checkout_fees_lowest_price_info_hook' ),
+				get_option( 'alg_woocommerce_checkout_fees_lowest_price_info_hook', 'woocommerce_single_product_summary' ),
 				array( $this, 'show_checkout_fees_full_lowest_price_info' ),
-				get_option( 'alg_woocommerce_checkout_fees_lowest_price_info_hook_priority' )
+				get_option( 'alg_woocommerce_checkout_fees_lowest_price_info_hook_priority', 20 )
 			);
 		}
 		add_shortcode( 'alg_show_checkout_fees_full_info',         array( $this, 'get_checkout_fees_full_info' ) );
@@ -81,7 +81,7 @@ class Alg_WC_Checkout_Fees_Info {
 	/**
 	 * get_checkout_fees_info.
 	 *
-	 * @version 2.3.2
+	 * @version 2.5.0
 	 * @since   1.2.0
 	 */
 	function get_checkout_fees_info( $lowest_price_only ) {
@@ -151,28 +151,27 @@ class Alg_WC_Checkout_Fees_Info {
 
 				$current_gateway = $available_gateway_key;
 
-				// Checking country
-				if ( false === alg_wc_cf()->core->check_countries( $current_gateway ) ) {
-					continue;
-				}
-
 				alg_wc_cf()->core->get_max_ranges();
 
 				// Fee - globally
-				$args = alg_wc_cf()->core->args_manager->get_the_args_global( $current_gateway );
-				$global_fee = alg_wc_cf()->core->get_the_fee( $args, 'fee_both', $the_price_excl_tax, true, $product_id );
+				if ( alg_wc_cf()->core->check_countries( $current_gateway ) ) {
+					$args       = alg_wc_cf()->core->args_manager->get_the_args_global( $current_gateway );
+					$global_fee = alg_wc_cf()->core->get_the_fee( $args, 'fee_both', $the_price_excl_tax, true, $product_id );
+				} else {
+					$global_fee = 0;
+				}
 
 				// Fee - per product
 				$local_fee = 0;
-				if ( 'yes' === get_option( 'alg_woocommerce_checkout_fees_per_product_enabled' ) && ( 'bacs' === $current_gateway || '' === apply_filters( 'alg_wc_checkout_fees_option', 'bacs' ) ) ) {
-					$args = alg_wc_cf()->core->args_manager->get_the_args_local( $current_gateway, $product_id, 0, 1 );
+				if ( 'yes' === get_option( 'alg_woocommerce_checkout_fees_per_product_enabled', 'no' ) && ( 'bacs' === $current_gateway || apply_filters( 'alg_wc_checkout_fees_option', false, 'per_product' ) ) ) {
+					$args      = alg_wc_cf()->core->args_manager->get_the_args_local( $current_gateway, $product_id, 0, 1 );
 					$local_fee = alg_wc_cf()->core->get_the_fee( $args, 'fee_both', $the_price_excl_tax, true, $product_id );
 				}
 
 				if ( $tax_display_mode == 'incl' ) {
 					$the_price = $the_price_incl_tax;
 					if ( 0 != $global_fee ) {
-						if ( 'yes' === get_option( 'alg_gateways_fees_is_taxable_' . $current_gateway ) ) {
+						if ( 'yes' === get_option( 'alg_gateways_fees_is_taxable_' . $current_gateway, 'no' ) ) {
 							$tax_class_names = array_merge( array( '' ), WC_Tax::get_tax_classes() );
 							$tax_class_name = get_option( 'alg_gateways_fees_tax_class_id_' . $current_gateway, 0 );
 							$tax_class_name = ( isset( $tax_class_names[ $tax_class_name ] ) ? $tax_class_names[ $tax_class_name ] : '' );
@@ -216,9 +215,9 @@ class Alg_WC_Checkout_Fees_Info {
 						'gateway_title'                 => $available_gateway->title,
 						'gateway_description'           => $available_gateway->get_description(),
 						'gateway_icon'                  => $available_gateway->get_icon(),
-						'product_gateway_price'         => /* wc_price */( $the_price ),
-						'product_original_price'        => /* wc_price */( $the_display_price ),
-						'product_price_diff'            => /* wc_price */( $price_diff ),
+						'product_gateway_price'         => $the_price,
+						'product_original_price'        => $the_display_price,
+						'product_price_diff'            => $price_diff,
 						'product_price_diff_percent'    => $price_diff_percent,
 						'product_title'                 => $the_product->get_title(),
 						'product_variation_atts'        => $the_variation_atts,
@@ -254,7 +253,7 @@ class Alg_WC_Checkout_Fees_Info {
 			}
 		}
 
-		// Outputing results
+		// Outputting results
 		$price_keys = array( 'product_gateway_price', 'product_original_price', 'product_price_diff' );
 		$final_html = '';
 		if ( 'for_each_variation' === get_option( 'alg_woocommerce_checkout_fees_variable_info', 'for_each_variation' ) ) {
@@ -263,7 +262,8 @@ class Alg_WC_Checkout_Fees_Info {
 				foreach ( $gateways_data as $single_product_gateways_data ) {
 					$single_product_gateways_data_html = '';
 					foreach ( $single_product_gateways_data as $row ) {
-						$row_html = get_option( 'alg_woocommerce_checkout_fees_info_row_template' );
+						$row_html = get_option( 'alg_woocommerce_checkout_fees_info_row_template',
+							'<tr><td><strong>%gateway_title%</strong></td><td>%product_original_price%</td><td>%product_gateway_price%</td><td>%product_price_diff%</td></tr>' );
 						foreach ( $row as $key => $value ) {
 							if ( in_array( $key, $price_keys ) ) {
 								$value = wc_price( $value );
@@ -272,12 +272,14 @@ class Alg_WC_Checkout_Fees_Info {
 						}
 						$single_product_gateways_data_html .= $row_html;
 					}
-					$final_html .= get_option( 'alg_woocommerce_checkout_fees_info_start_template' ) . $single_product_gateways_data_html . get_option( 'alg_woocommerce_checkout_fees_info_end_template' );
+					$final_html .= get_option( 'alg_woocommerce_checkout_fees_info_start_template', '<table>' ) .
+						$single_product_gateways_data_html . get_option( 'alg_woocommerce_checkout_fees_info_end_template', '</table>' );
 				}
 			} elseif ( true === $lowest_price_only && ! empty( $lowest_price_array ) ) {
 				// Lowest price only
 				foreach ( $lowest_price_array as $lowest_price ) {
-					$row_html = get_option( 'alg_woocommerce_checkout_fees_lowest_price_info_template' );
+					$row_html = get_option( 'alg_woocommerce_checkout_fees_lowest_price_info_template',
+						'<p><strong>%gateway_title%</strong> %product_gateway_price% (%product_price_diff%)</p>' );
 					foreach ( $lowest_price as $key => $value ) {
 						if ( in_array( $key, $price_keys ) ) {
 							$value = wc_price( $value );
@@ -299,7 +301,8 @@ class Alg_WC_Checkout_Fees_Info {
 					}
 				}
 				foreach ( $modified_array as $gateway_key => $values ) {
-					$row_html = get_option( 'alg_woocommerce_checkout_fees_info_row_template' );
+					$row_html = get_option( 'alg_woocommerce_checkout_fees_info_row_template',
+						'<tr><td><strong>%gateway_title%</strong></td><td>%product_original_price%</td><td>%product_gateway_price%</td><td>%product_price_diff%</td></tr>' );
 					foreach ( $values as $key => $values_array ) {
 						$values_array = array_unique( $values_array );
 						if ( in_array( $key, $price_keys ) ) {
@@ -315,7 +318,8 @@ class Alg_WC_Checkout_Fees_Info {
 					}
 					$final_html .= $row_html;
 				}
-				$final_html = get_option( 'alg_woocommerce_checkout_fees_info_start_template' ) . $final_html . get_option( 'alg_woocommerce_checkout_fees_info_end_template' );
+				$final_html = get_option( 'alg_woocommerce_checkout_fees_info_start_template', '<table>' ) .
+					$final_html . get_option( 'alg_woocommerce_checkout_fees_info_end_template', '</table>' );
 			} elseif ( true === $lowest_price_only && ! empty( $lowest_price_array ) ) {
 				// Lowest price only
 				$modified_array = array();
@@ -324,7 +328,8 @@ class Alg_WC_Checkout_Fees_Info {
 						$modified_array[ $key ][ $i ] = $value;
 					}
 				}
-				$row_html = get_option( 'alg_woocommerce_checkout_fees_lowest_price_info_template' );
+				$row_html = get_option( 'alg_woocommerce_checkout_fees_lowest_price_info_template',
+					'<p><strong>%gateway_title%</strong> %product_gateway_price% (%product_price_diff%)</p>' );
 				foreach ( $modified_array as $key => $values_array ) {
 					$values_array = array_unique( $values_array );
 					if ( in_array( $key, $price_keys ) ) {
