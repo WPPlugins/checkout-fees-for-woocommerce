@@ -3,7 +3,7 @@ Contributors: algoritmika, anbinder
 Tags: woocommerce, woo commerce, payment, gateway, fee, discount
 Requires at least: 4.4
 Tested up to: 4.9
-Stable tag: 2.5.0
+Stable tag: 2.5.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -50,6 +50,11 @@ Plugin requires **minimum setup**: after enabling the fee/discount for selected 
 3. Go to WooCommerce > Settings > Payment Gateway Based Fees and Discounts.
 
 == Changelog ==
+
+= 2.5.1 - 04/08/2018 =
+* Fix - Product categories - Calculation type - Categories to exclude - Only for selected products - Option fixed.
+* Dev - Admin settings descriptions updated.
+* Dev - "States to include/exclude" options added.
 
 = 2.5.0 - 04/08/2018 =
 * Dev - Major code refactoring and clean up. Main plugin file and POT file renamed.
@@ -169,6 +174,9 @@ Plugin requires **minimum setup**: after enabling the fee/discount for selected 
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 2.5.0 =
+Main plugin file has been renamed, so plugin must be re-activated after update.
 
 = 1.0.0 =
 This is the first release of the plugin.

@@ -1075,7 +1075,7 @@ msgstr ""
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:208
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:226
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:160
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:277
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:300
 msgid "Disabled"
 msgstr ""
 
@@ -1118,28 +1118,28 @@ msgstr ""
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:85
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:147
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:120
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:237
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:260
 msgid "Fee type"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:87
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:149
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:126
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:243
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:266
 msgid "Fixed"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:88
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:150
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:127
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:244
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:267
 msgid "Percent"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:95
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:157
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:131
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:248
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:271
 #: includes/settings/class-wc-checkout-fees-settings-global-extra-fee.php:80
 msgid "Fee value"
 msgstr ""
@@ -1147,35 +1147,35 @@ msgstr ""
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:102
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:164
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:139
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:256
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:279
 msgid "Minimum fee value"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:109
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:171
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:147
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:264
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:287
 msgid "Maximum fee value"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:116
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:178
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:155
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:272
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:295
 msgid "Coupons rule"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:119
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:181
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:161
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:278
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:301
 msgid "Apply fees only if no coupons were applied"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:120
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:182
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:162
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:279
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:302
 msgid "Apply fees only if any coupons were applied"
 msgstr ""
 
@@ -1184,28 +1184,28 @@ msgid "Additional Fee/Discount (Optional)"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:187
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:341
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:387
 #: includes/settings/class-wc-checkout-fees-settings-general.php:78
 msgid "General Options"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:193
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:346
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:392
 msgid "Minimum cart amount"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:200
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:354
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:400
 msgid "Maximum cart amount"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:211
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:362
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:408
 msgid "Rounding"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:217
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:370
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:416
 msgid "Rounding precision"
 msgstr ""
 
@@ -1214,27 +1214,27 @@ msgid "Number of decimals"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:229
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:378
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:424
 msgid "Taxes"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:235
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:386
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:432
 msgid "Tax class"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:236
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:391
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:437
 msgid "Standard rate"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:246
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:394
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:440
 msgid "Exclude shipping"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:256
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:402
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:448
 msgid "Add taxes"
 msgstr ""
 
@@ -1243,8 +1243,8 @@ msgid "Fee calculation (for Percent fees)"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:264
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:445
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:455
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:491
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:501
 msgid "For all cart"
 msgstr ""
 
@@ -1266,27 +1266,15 @@ msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:352
 msgid ""
-"In free version only Direct Bank Transfer (BACS) fees are available on per "
-"product basis."
+"In free version only <strong>Direct Bank Transfer (BACS)</strong> fees are "
+"available on per product basis."
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:353
 #, php-format
-msgid "Please visit <a target=\"_blank\" href=\"%s\">%s plugin page</a>."
-msgstr ""
-
-#: includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php:355
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:170
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:183
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:197
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:210
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:287
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:300
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:314
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:327
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:414
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:428
-msgid "Payment Gateway Based Fees and Discounts for WooCommerce"
+msgid ""
+"You will need <a target=\"_blank\" href=\"%s\">Pro version</a> of the plugin "
+"to set fees for this gateway on per product basis."
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:96
@@ -1295,8 +1283,8 @@ msgid "\"%s\" fees and discounts"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:97
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:363
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:379
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:409
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:425
 #: includes/settings/class-wc-checkout-fees-settings-general.php:59
 #: includes/settings/class-wc-checkout-fees-settings-general.php:85
 #: includes/settings/class-wc-checkout-fees-settings-global-extra-fee.php:49
@@ -1314,194 +1302,243 @@ msgid "Fee"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:113
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:229
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:252
 #: includes/settings/class-wc-checkout-fees-settings-global-extra-fee.php:73
 msgid "Fee title"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:114
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:230
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:253
 #: includes/settings/class-wc-checkout-fees-settings-global-extra-fee.php:74
 msgid "Fee (or discount) title to show to customer."
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:121
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:238
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:261
 msgid "Fee (or discount) type. Percent or fixed value."
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:132
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:249
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:272
 #: includes/settings/class-wc-checkout-fees-settings-global-extra-fee.php:81
 msgid "Fee (or discount) value. For discount enter a negative number."
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:140
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:257
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:280
 msgid "Minimum fee (or discount)."
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:140
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:148
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:257
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:265
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:347
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:355
-#: includes/settings/class-wc-checkout-fees-settings-general.php:101
-#: includes/settings/class-wc-checkout-fees-settings-general.php:109
-msgid "Set 0 to disable."
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:280
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:288
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:393
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:401
+msgid "Ignored if set to zero."
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:148
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:265
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:288
 msgid "Maximum fee (or discount)."
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:166
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:283
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:410
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:306
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:456
 msgid "Customer countries"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:167
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:284
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:411
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:307
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:457
 msgid "Countries to include"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:168
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:181
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:195
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:208
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:285
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:298
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:312
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:325
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:412
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:426
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:206
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:218
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:231
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:308
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:321
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:335
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:346
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:358
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:371
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:458
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:472
 #, php-format
 msgid ""
-"Get <a target=\"_blank\" href=\"%s\">%s plugin page</a> to change value."
+"You will need <a target=\"_blank\" href=\"%s\">Pro version</a> of the plugin "
+"to set this option."
+msgstr ""
+
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:170
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:310
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:460
+msgid ""
+"Fee (or discount) will only be added if customer's billing country is in the "
+"list."
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:171
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:288
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:415
-msgid ""
-"Fee (or discount) will only be added if customer's country is in the list. "
-"Leave blank to disable."
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:184
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:198
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:209
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:221
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:234
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:311
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:324
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:338
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:349
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:361
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:374
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:461
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:475
+msgid "Ignored if empty."
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:180
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:297
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:425
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:320
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:471
 msgid "Countries to exclude"
 msgstr ""
 
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:184
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:301
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:429
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:183
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:323
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:474
 msgid ""
-"Fee (or discount) will only be added if customer's country is NOT in the "
-"list. Leave blank to disable."
+"Fee (or discount) will only be added if customer's billing country is NOT in "
+"the list."
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:193
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:310
-msgid "Product categories"
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:333
+msgid "Customer states"
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-settings-gateways.php:194
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:311
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:440
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:334
+msgid "States to include"
+msgstr ""
+
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:197
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:337
+msgid ""
+"Fee (or discount) will only be added if customer's billing state is in the "
+"list. Comma separated list of states codes."
+msgstr ""
+
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:205
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:345
+msgid "States to exclude"
+msgstr ""
+
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:208
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:348
+msgid ""
+"Fee (or discount) will only be added if customer's billing state is NOT in "
+"the list. Comma separated list of states codes."
+msgstr ""
+
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:216
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:356
+msgid "Product categories"
+msgstr ""
+
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:217
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:357
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:486
 msgid "Categories to include"
 msgstr ""
 
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:198
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:315
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:220
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:360
 msgid ""
 "Fee (or discount) will only be added if product of selected category(-ies) "
-"is in the cart. Leave blank to disable."
+"is in the cart."
 msgstr ""
 
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:207
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:324
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:450
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:230
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:370
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:496
 msgid "Categories to exclude"
 msgstr ""
 
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:211
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:328
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:233
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:373
 msgid ""
 "Fee (or discount) will only be added if NO product of selected category(-"
-"ies) is in the cart. Leave blank to disable."
+"ies) is in the cart."
 msgstr ""
 
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:224
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:247
 msgid "Additional Fee (Optional)"
 msgstr ""
 
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:231
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:254
 msgid ""
 "To display each (i.e. main and additional) fees on different lines in cart "
 "(and checkout), you must set different titles. If titles are equal they will "
 "be merged into single line."
 msgstr ""
 
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:347
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:393
 msgid "Minimum cart amount for adding the fee (or discount)."
 msgstr ""
 
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:355
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:401
 msgid "Maximum cart amount for adding the fee (or discount)."
 msgstr ""
 
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:364
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:410
 msgid "Round the fee (or discount) value before adding to the cart."
 msgstr ""
 
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:371
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:417
 msgid "If rounding is enabled, set precision (i.e. number of decimals) here."
 msgstr ""
 
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:380
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:426
 msgid "Is taxable?"
 msgstr ""
 
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:387
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:433
 msgid "Only if \"Taxes\" option above is enabled."
 msgstr ""
 
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:395
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:441
 msgid "Exclude"
 msgstr ""
 
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:396
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:442
 msgid "Exclude shipping from total cart sum, when calculating fees."
 msgstr ""
 
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:403
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:449
 #: includes/settings/class-wc-checkout-fees-settings-general.php:67
 msgid "Add"
 msgstr ""
 
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:404
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:450
 msgid "Add taxes to total cart sum, when calculating fees."
 msgstr ""
 
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:416
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:430
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:462
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:476
 msgid ""
 "This is applied to both main and additional fees. Alternatively you can also "
 "set customer countries for each fee individually."
 msgstr ""
 
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:439
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:485
 msgid "Product categories - Calculation type"
 msgstr ""
 
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:446
-#: includes/settings/class-wc-checkout-fees-settings-gateways.php:456
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:492
+#: includes/settings/class-wc-checkout-fees-settings-gateways.php:502
 msgid "Only for selected products"
 msgstr ""
 
@@ -1558,6 +1595,11 @@ msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-settings-general.php:101
 msgid "Negative number."
+msgstr ""
+
+#: includes/settings/class-wc-checkout-fees-settings-general.php:101
+#: includes/settings/class-wc-checkout-fees-settings-general.php:109
+msgid "Set 0 to disable."
 msgstr ""
 
 #: includes/settings/class-wc-checkout-fees-settings-general.php:108

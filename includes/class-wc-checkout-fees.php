@@ -2,7 +2,7 @@
 /**
  * Checkout Fees for WooCommerce
  *
- * @version 2.5.0
+ * @version 2.5.1
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -97,9 +97,10 @@ class Alg_WC_Checkout_Fees {
 	/**
 	 * check_countries.
 	 *
+	 * checks countries and states
 	 * global fees only
 	 *
-	 * @version 2.5.0
+	 * @version 2.5.1
 	 * @since   2.0.0
 	 */
 	function check_countries( $current_gateway, $fee_num = '' ) {
@@ -114,6 +115,17 @@ class Alg_WC_Checkout_Fees {
 		$exclude_countries = $this->replace_country_sets( apply_filters( 'alg_wc_checkout_fees_option', '', 'countries', array( 'type' => 'exclude', 'fee_num' => $fee_num, 'current_gateway' => $current_gateway ) ) );
 		if ( ! empty( $exclude_countries ) && in_array( $customer_country, $exclude_countries ) ) {
 			return false;
+		}
+		if ( '' != $fee_num ) {
+			$customer_state = ( version_compare( get_option( 'woocommerce_version', null ), '3.0.0', '<' ) ? WC()->customer->get_state() : WC()->customer->get_billing_state() );
+			$include_states = apply_filters( 'alg_wc_checkout_fees_option', '', 'states', array( 'type' => 'include', 'fee_num' => $fee_num, 'current_gateway' => $current_gateway ) );
+			if ( ! empty( $include_states ) && ! in_array( $customer_state, $include_states ) ) {
+				return false;
+			}
+			$exclude_states = apply_filters( 'alg_wc_checkout_fees_option', '', 'states', array( 'type' => 'exclude', 'fee_num' => $fee_num, 'current_gateway' => $current_gateway ) );
+			if ( ! empty( $exclude_states ) && in_array( $customer_state, $exclude_states ) ) {
+				return false;
+			}
 		}
 		return true;
 	}
@@ -325,7 +337,7 @@ class Alg_WC_Checkout_Fees {
 		return $final_fee_to_add;
 	}
 
-	 /**
+	/**
 	 * get_sum_for_fee_by_included_and_excluded_cats - calculate by categories and global fees override.
 	 *
 	 * @version 2.5.0
@@ -378,7 +390,7 @@ class Alg_WC_Checkout_Fees {
 		return $sum_for_fee;
 	}
 
-	 /**
+	/**
 	 * is_override_global_fees_enabled_for_product.
 	 *
 	 * @version 2.5.0
@@ -392,11 +404,12 @@ class Alg_WC_Checkout_Fees {
 		);
 	}
 
-	 /**
+	/**
 	 * do_apply_fees_by_categories - check by categories and by global fee override.
 	 *
-	 * @version 2.5.0
+	 * @version 2.5.1
 	 * @since   2.1.0
+	 * @todo    [fix] maybe in case of `( ! empty( $include_cats ) )` and "For all cart" - all products in cart must be of selected cats (i.e. not just one product)?
 	 */
 	function do_apply_fees_by_categories( $fee_num, $current_gateway, $info_product_id ) {
 		// Global fees override
@@ -445,40 +458,46 @@ class Alg_WC_Checkout_Fees {
 					}
 				}
 			} else {
-				$do_add_fees_global_by_include = true;
-				$do_add_fees_global_by_exclude = false;
-				foreach ( WC()->cart->get_cart() as $cart_item_key => $values ) {
-					$product_cats = $this->get_product_cats( $values['product_id'] );
-					if ( ! empty( $include_cats ) ) {
+				if ( ! empty( $include_cats ) ) {
+					foreach ( WC()->cart->get_cart() as $cart_item_key => $values ) {
+						$product_cats  = $this->get_product_cats( $values['product_id'] );
 						$the_intersect = array_intersect( $product_cats, $include_cats );
-						if ( empty( $the_intersect ) ) {
-							$do_add_fees_global_by_include = false;
-						} else {
+						if ( ! empty( $the_intersect ) ) {
 							// At least one product in the cart is ok, no need to check further
 							return true;
 						}
 					}
-					if ( ! empty( $exclude_cats ) ) {
-						$the_intersect = array_intersect( $product_cats, $exclude_cats );
-						if ( ! empty( $the_intersect ) ) {
-							if ( 'for_all_cart' === get_option( 'alg_gateways_fees_cats_exclude_calc_type_' . $current_gateway, 'for_all_cart' ) ) {
+					return false;
+				}
+				if ( ! empty( $exclude_cats ) ) {
+					if ( 'for_all_cart' === get_option( 'alg_gateways_fees_cats_exclude_calc_type_' . $current_gateway, 'for_all_cart' ) ) {
+						foreach ( WC()->cart->get_cart() as $cart_item_key => $values ) {
+							$product_cats  = $this->get_product_cats( $values['product_id'] );
+							$the_intersect = array_intersect( $product_cats, $exclude_cats );
+							if ( ! empty( $the_intersect ) ) {
 								// At least one product in the cart is NOT ok, no need to check further
 								return false;
 							}
-						} else {
-							$do_add_fees_global_by_exclude = true;
 						}
+						return true;
+					} else {
+						foreach ( WC()->cart->get_cart() as $cart_item_key => $values ) {
+							$product_cats  = $this->get_product_cats( $values['product_id'] );
+							$the_intersect = array_intersect( $product_cats, $exclude_cats );
+							if ( empty( $the_intersect ) ) {
+								// At least one product in the cart is ok, no need to check further
+								return true;
+							}
+						}
+						return false;
 					}
-				}
-				if ( ! $do_add_fees_global_by_include && ! $do_add_fees_global_by_exclude ) {
-					return false;
 				}
 			}
 		}
 		return true;
 	}
 
-	 /**
+	/**
 	 * is_wc_version_below_3_2.
 	 *
 	 * @version 2.3.2
@@ -491,7 +510,7 @@ class Alg_WC_Checkout_Fees {
 		return $this->is_wc_version_below_3_2;
 	}
 
-	 /**
+	/**
 	 * get_the_fee.
 	 *
 	 * @version 2.5.0

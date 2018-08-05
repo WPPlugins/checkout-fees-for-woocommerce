@@ -2,7 +2,7 @@
 /**
  * Checkout Fees for WooCommerce - Per Product Meta Boxes
  *
- * @version 2.5.0
+ * @version 2.5.1
  * @since   1.1.0
  * @author  Algoritmika Ltd.
  */
@@ -317,7 +317,7 @@ class Alg_WC_Checkout_Fees_Settings_Per_Product {
 	/**
 	 * create_meta_box.
 	 *
-	 * @version 2.5.0
+	 * @version 2.5.1
 	 */
 	function create_meta_box() {
 
@@ -349,10 +349,9 @@ class Alg_WC_Checkout_Fees_Settings_Per_Product {
 					$html .= '<div class="tab-content" id="tab-content-' . $gateway_key . '">';
 						$html .= ( 1 != $i && ! apply_filters( 'alg_wc_checkout_fees_option', false, 'per_product' ) ) ?
 							'<div style="padding: 20px; background-color: #d6d5d3; margin-bottom: 15px;">'
-								. __( 'In free version only Direct Bank Transfer (BACS) fees are available on per product basis.', 'checkout-fees-for-woocommerce' ) . ' '
-								. sprintf( __( 'Please visit <a target="_blank" href="%s">%s plugin page</a>.', 'checkout-fees-for-woocommerce' ),
-									'https://wpfactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/',
-									__( 'Payment Gateway Based Fees and Discounts for WooCommerce', 'checkout-fees-for-woocommerce' ) )
+								. __( 'In free version only <strong>Direct Bank Transfer (BACS)</strong> fees are available on per product basis.', 'checkout-fees-for-woocommerce' ) . ' '
+								. sprintf( __( 'You will need <a target="_blank" href="%s">Pro version</a> of the plugin to set fees for this gateway on per product basis.', 'checkout-fees-for-woocommerce' ),
+									'https://wpfactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/' )
 							. '</div>' : '';
 						$html .= '<table>';
 						foreach ( $this->get_meta_box_options() as $option ) {
