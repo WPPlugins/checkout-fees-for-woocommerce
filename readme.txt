@@ -3,7 +3,7 @@ Contributors: algoritmika, anbinder
 Tags: woocommerce, woo commerce, payment, gateway, fee, discount, algoritmika
 Requires at least: 4.4
 Tested up to: 4.9
-Stable tag: 2.4.0
+Stable tag: 2.4.1
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -50,6 +50,9 @@ Plugin requires **minimum setup**: after enabling the fee/discount for selected 
 3. Go to WooCommerce > Settings > Payment Gateway Based Fees and Discounts.
 
 == Changelog ==
+
+= 2.4.1 - 06/08/2018 =
+* Dev - Update notice for upcoming v2.5 added.
 
 = 2.4.0 - 30/07/2018 =
 * Feature - "Merge All Fees" added to "General" section.

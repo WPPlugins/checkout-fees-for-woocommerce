@@ -3,7 +3,7 @@
 Plugin Name: Payment Gateway Based Fees and Discounts for WooCommerce
 Plugin URI: https://wpfactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/
 Description: WooCommerce Payment Gateways Fees and Discounts.
-Version: 2.4.0
+Version: 2.4.1
 Author: Algoritmika Ltd
 Author URI: http://www.algoritmika.com
 Text Domain: alg-woocommerce-fees
@@ -53,7 +53,7 @@ final class Alg_Woocommerce_Checkout_Fees {
 	 * @var   string
 	 * @since 2.1.0
 	 */
-	public $version = '2.4.0';
+	public $version = '2.4.1';
 
 	/**
 	 * @var Alg_Woocommerce_Checkout_Fees The single instance of the class
@@ -78,7 +78,7 @@ final class Alg_Woocommerce_Checkout_Fees {
 	/**
 	 * Alg_Woocommerce_Checkout_Fees Constructor.
 	 *
-	 * @version 2.2.2
+	 * @version 2.4.1
 	 * @access  public
 	 * @todo    [now] clean up
 	 */
@@ -91,14 +91,32 @@ final class Alg_Woocommerce_Checkout_Fees {
 		$this->includes();
 
 		if ( is_admin() ) {
-			add_filter( 'woocommerce_get_settings_pages',                     array( $this, 'add_woocommerce_settings_tab' ) );
-			add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), array( $this, 'action_links' ) );
+			add_filter( 'woocommerce_get_settings_pages',                          array( $this, 'add_woocommerce_settings_tab' ) );
+			add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ),      array( $this, 'action_links' ) );
+			add_action( 'in_plugin_update_message-' . plugin_basename( __FILE__ ), array( $this, 'plugin_update_message' ), 10, 2 );
 
 			require_once( 'includes/admin/admin-functions.php' );
 		}
 
 		// Maybe delete all plugin data
 		add_action( 'admin_init', array( $this, 'maybe_delete_all_plugin_data' ), PHP_INT_MAX );
+	}
+
+	/**
+	 * plugin_update_message.
+	 *
+	 * @version 2.4.1
+	 * @since   2.4.1
+	 */
+	function plugin_update_message( $data, $response ) {
+		if (
+			isset( $data['new_version'] ) && version_compare( $data['new_version'], '2.5.0', '>=' ) &&
+			isset( $data['Version'] )     && version_compare( $data['Version'],     '2.5.0', '<' )
+		) {
+			echo '<div style="padding:20px;color:white;background-color:#f44336;">' .
+				__( 'Plugin main file name has been changed in v2.5.x - you will have to reactivate the plugin after updating. All your settings will remain unchanged.', 'alg-woocommerce-fees' ) .
+			'</div>';
+		}
 	}
 
 	/**
