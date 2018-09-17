@@ -1,8 +1,8 @@
-#: checkout-fees-for-woocommerce.php:109
+#: checkout-fees-for-woocommerce.php:125
 msgid "Settings"
 msgstr ""
 
-#: checkout-fees-for-woocommerce.php:112
+#: checkout-fees-for-woocommerce.php:128
 msgid "Unlock All"
 msgstr ""
 

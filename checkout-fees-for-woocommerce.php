@@ -2,8 +2,8 @@
 /*
 Plugin Name: Payment Gateway Based Fees and Discounts for WooCommerce
 Plugin URI: https://wpfactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/
-Description: WooCommerce Payment Gateways Fees and Discounts.
-Version: 2.5.1
+Description: Set payment gateways fees and discounts in WooCommerce.
+Version: 2.5.2
 Author: Algoritmika Ltd
 Author URI: http://www.algoritmika.com
 Text Domain: checkout-fees-for-woocommerce
@@ -42,7 +42,7 @@ if ( ! class_exists( 'Alg_Woocommerce_Checkout_Fees' ) ) :
 /**
  * Main Alg_Woocommerce_Checkout_Fees Class
  *
- * @version 2.5.1
+ * @version 2.5.2
  * @class   Alg_Woocommerce_Checkout_Fees
  */
 final class Alg_Woocommerce_Checkout_Fees {
@@ -53,7 +53,7 @@ final class Alg_Woocommerce_Checkout_Fees {
 	 * @var   string
 	 * @since 2.1.0
 	 */
-	public $version = '2.5.1';
+	public $version = '2.5.2';
 
 	/**
 	 * @var Alg_Woocommerce_Checkout_Fees The single instance of the class
@@ -78,7 +78,7 @@ final class Alg_Woocommerce_Checkout_Fees {
 	/**
 	 * Alg_Woocommerce_Checkout_Fees Constructor.
 	 *
-	 * @version 2.5.0
+	 * @version 2.5.2
 	 * @access  public
 	 * @todo    [dev] maybe replace all standalone options with option arrays, e.g.: replace `alg_gateways_fees_text_ . $key` with `alg_gateways_fees_text[$key]`
 	 */
@@ -90,15 +90,31 @@ final class Alg_Woocommerce_Checkout_Fees {
 		// Include required files
 		$this->includes();
 
+		// Admin
 		if ( is_admin() ) {
 			add_filter( 'woocommerce_get_settings_pages',                     array( $this, 'add_woocommerce_settings_tab' ) );
 			add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), array( $this, 'action_links' ) );
+			// Admin core
+			require_once( 'includes/class-wc-checkout-fees-admin.php' );
+			// Settings
+			require_once( 'includes/settings/class-wc-checkout-fees-settings-section.php' );
+			$this->settings = array();
+			$this->settings['general']            = require_once( 'includes/settings/class-wc-checkout-fees-settings-general.php' );
+			$this->settings['info']               = require_once( 'includes/settings/class-wc-checkout-fees-settings-info.php' );
+			$this->settings['global-extra-fee']   = require_once( 'includes/settings/class-wc-checkout-fees-settings-global-extra-fee.php' );
+			$this->settings['gateways']           = require_once( 'includes/settings/class-wc-checkout-fees-settings-gateways.php' );
+			// Settings - Per product meta box
+			$this->meta_box_settings = require_once( 'includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php' );
+			// Version
+			if ( get_option( 'alg_woocommerce_checkout_fees_version', '' ) !== $this->version ) {
+				add_action( 'admin_init', array( $this, 'version_updated' ) );
+			}
 		}
 
 	}
 
 	/**
-	 * Show action links on the plugin screen
+	 * Show action links on the plugin screen.
 	 *
 	 * @version 2.5.0
 	 * @param   mixed $links
@@ -117,39 +133,23 @@ final class Alg_Woocommerce_Checkout_Fees {
 	/**
 	 * Include required core files used in admin and on the frontend.
 	 *
-	 * @version 2.5.0
+	 * @version 2.5.2
 	 */
 	function includes() {
 		// Functions
 		require_once( 'includes/functions/country-functions.php' );
-		// Admin
-		require_once( 'includes/class-wc-checkout-fees-admin.php' );
-		// Settings
-		require_once( 'includes/settings/class-wc-checkout-fees-settings-section.php' );
-		$this->general_settings = array();
-		$this->general_settings['general']            = require_once( 'includes/settings/class-wc-checkout-fees-settings-general.php' );
-		$this->general_settings['info']               = require_once( 'includes/settings/class-wc-checkout-fees-settings-info.php' );
-		$this->general_settings['global-extra-fee']   = require_once( 'includes/settings/class-wc-checkout-fees-settings-global-extra-fee.php' );
-		$this->general_settings['gateways']           = require_once( 'includes/settings/class-wc-checkout-fees-settings-gateways.php' );
-		// Settings - Meta box
-		$this->meta_box_settings = require_once( 'includes/settings/class-wc-checkout-fees-meta-boxes-per-product.php' );
 		// Core
 		$this->core = require_once( 'includes/class-wc-checkout-fees.php' );
-		// Version
-		if ( get_option( 'alg_woocommerce_checkout_fees_version', '' ) !== $this->version ) {
-			update_option( 'alg_woocommerce_checkout_fees_version', $this->version );
-			add_action( 'init', array( $this, 'version_updated' ) );
-		}
 	}
 
 	/**
 	 * version_updated.
 	 *
-	 * @version 2.5.0
+	 * @version 2.5.2
 	 * @since   2.5.0
 	 */
 	function version_updated() {
-		foreach ( $this->general_settings as $section ) {
+		foreach ( $this->settings as $section ) {
 			foreach ( $section->get_settings() as $value ) {
 				if ( isset( $value['default'] ) && isset( $value['id'] ) ) {
 					$autoload = isset( $value['autoload'] ) ? ( bool ) $value['autoload'] : true;
@@ -157,15 +157,16 @@ final class Alg_Woocommerce_Checkout_Fees {
 				}
 			}
 		}
+		update_option( 'alg_woocommerce_checkout_fees_version', $this->version );
 	}
 
 	/**
 	 * Add Woocommerce settings tab to WooCommerce settings.
 	 *
-	 * @version 2.5.0
+	 * @version 2.5.2
 	 */
 	function add_woocommerce_settings_tab( $settings ) {
-		$settings[] = include( 'includes/settings/class-wc-settings-checkout-fees.php' );
+		$settings[] = require_once( 'includes/settings/class-wc-settings-checkout-fees.php' );
 		return $settings;
 	}
 

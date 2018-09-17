@@ -1,13 +1,13 @@
 === Payment Gateway Based Fees and Discounts for WooCommerce ===
-Contributors: algoritmika, anbinder
+Contributors: algoritmika, anbinder, wpjupiter
 Tags: woocommerce, woo commerce, payment, gateway, fee, discount
 Requires at least: 4.4
 Tested up to: 4.9
-Stable tag: 2.5.1
+Stable tag: 2.5.2
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Set fees or discounts for WooCommerce payment gateways.
+Set fees and discounts for WooCommerce payment gateways.
 
 == Description ==
 
@@ -45,11 +45,14 @@ Plugin requires **minimum setup**: after enabling the fee/discount for selected 
 
 == Installation ==
 
-1. Upload the entire 'checkout-fees-for-woocommerce' folder to the '/wp-content/plugins/' directory.
-2. Activate the plugin through the 'Plugins' menu in WordPress.
-3. Go to WooCommerce > Settings > Payment Gateway Based Fees and Discounts.
+1. Upload the entire plugin folder to the `/wp-content/plugins/` directory.
+2. Activate the plugin through the "Plugins" menu in WordPress.
+3. Go to "WooCommerce > Settings > Payment Gateway Based Fees and Discounts".
 
 == Changelog ==
+
+= 2.5.2 - 17/09/2018 =
+* Dev - Code refactoring.
 
 = 2.5.1 - 04/08/2018 =
 * Fix - Product categories - Calculation type - Categories to exclude - Only for selected products - Option fixed.
