@@ -2,7 +2,7 @@
 /**
  * Checkout Fees for WooCommerce
  *
- * @version 2.5.1
+ * @version 2.5.3
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -513,8 +513,9 @@ class Alg_WC_Checkout_Fees {
 	/**
 	 * get_the_fee.
 	 *
-	 * @version 2.5.0
+	 * @version 2.5.3
 	 * @since   1.2.0
+	 * @todo    [dev] maybe use `WC()->cart->get_total( 'edit' )` for `$total_in_cart`
 	 */
 	function get_the_fee( $args, $fee_num, $total_in_cart = 0, $is_info_only = false, $info_product_id = 0 ) {
 		extract( $args );
@@ -530,6 +531,9 @@ class Alg_WC_Checkout_Fees {
 						$shipping_tax_total = ( $this->is_wc_version_below_3_2() ? WC_Tax::get_tax_total( WC()->cart->shipping_taxes ) : array_sum( WC()->cart->get_shipping_taxes() ) );
 						$total_in_cart += $tax_total + $shipping_tax_total;
 					}
+				}
+				if ( ! empty( WC()->cart->credit_used ) && is_array( WC()->cart->credit_used ) ) { // for "WooCommerce Gift Certificates" plugin
+					$total_in_cart -= array_sum( WC()->cart->credit_used );
 				}
 			}
 			if ( $total_in_cart >= $min_cart_amount && ( 0 == $max_cart_amount || $total_in_cart <= $max_cart_amount ) ) {

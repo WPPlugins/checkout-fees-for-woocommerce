@@ -1,9 +1,9 @@
 === Payment Gateway Based Fees and Discounts for WooCommerce ===
-Contributors: algoritmika, anbinder, wpjupiter
+Contributors: algoritmika, anbinder
 Tags: woocommerce, woo commerce, payment, gateway, fee, discount
 Requires at least: 4.4
 Tested up to: 4.9
-Stable tag: 2.5.2
+Stable tag: 2.5.3
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -50,6 +50,10 @@ Plugin requires **minimum setup**: after enabling the fee/discount for selected 
 3. Go to "WooCommerce > Settings > Payment Gateway Based Fees and Discounts".
 
 == Changelog ==
+
+= 2.5.3 - 12/10/2018 =
+* Fix - Coupons usage with "WooCommerce Gift Certificates" plugin fixed.
+* Fix - Settings hook priority increased, so gateways fees settings are not loaded too early (fixes the issue with "Mollie Payments for WooCommerce" plugin).
 
 = 2.5.2 - 17/09/2018 =
 * Dev - Code refactoring.

@@ -2,7 +2,7 @@
 /**
  * Checkout Fees for WooCommerce - Gateways Section(s) Settings
  *
- * @version 2.5.1
+ * @version 2.5.3
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -16,17 +16,18 @@ class Alg_WC_Checkout_Fees_Settings_Gateways {
 	/**
 	 * Constructor.
 	 *
-	 * @version 2.5.0
+	 * @version 2.5.3
 	 */
 	function __construct() {
 		add_filter( 'woocommerce_get_sections_alg_checkout_fees', array( $this, 'settings_section' ) );
-		add_filter( 'init',                                       array( $this, 'add_get_settings_hook' ) );
+		add_filter( 'init',                                       array( $this, 'add_get_settings_hook' ), PHP_INT_MAX );
 	}
 
 	/**
 	 * settings_section.
 	 *
 	 * @version 2.5.0
+	 * @todo    [dev] add option to show available (i.e. enabled) gateways only
 	 */
 	function settings_section( $sections ) {
 		if ( function_exists( 'WC' ) ) {
