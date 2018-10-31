@@ -3,7 +3,7 @@
 Plugin Name: Payment Gateway Based Fees and Discounts for WooCommerce
 Plugin URI: https://wpfactory.com/item/payment-gateway-based-fees-and-discounts-for-woocommerce-plugin/
 Description: Set payment gateways fees and discounts in WooCommerce.
-Version: 2.5.3
+Version: 2.5.4
 Author: Algoritmika Ltd
 Author URI: http://www.algoritmika.com
 Text Domain: checkout-fees-for-woocommerce
@@ -53,7 +53,7 @@ final class Alg_Woocommerce_Checkout_Fees {
 	 * @var   string
 	 * @since 2.1.0
 	 */
-	public $version = '2.5.3';
+	public $version = '2.5.4';
 
 	/**
 	 * @var Alg_Woocommerce_Checkout_Fees The single instance of the class

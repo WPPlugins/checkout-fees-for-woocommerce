@@ -1,9 +1,9 @@
 === Payment Gateway Based Fees and Discounts for WooCommerce ===
-Contributors: algoritmika, anbinder
+Contributors: tychesoftwares, algoritmika, anbinder
 Tags: woocommerce, woo commerce, payment, gateway, fee, discount
 Requires at least: 4.4
 Tested up to: 4.9
-Stable tag: 2.5.3
+Stable tag: 2.5.4
 License: GNU General Public License v3.0
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -50,6 +50,9 @@ Plugin requires **minimum setup**: after enabling the fee/discount for selected 
 3. Go to "WooCommerce > Settings > Payment Gateway Based Fees and Discounts".
 
 == Changelog ==
+
+= 2.5.4 - 16/10/2018 =
+* Dev - Current (i.e. chosen) payment gateway function rewritten (fixes the issue with 100% discount coupons on the checkout page - fees were not reapplied when coupon is removed).
 
 = 2.5.3 - 12/10/2018 =
 * Fix - Coupons usage with "WooCommerce Gift Certificates" plugin fixed.

@@ -2,7 +2,7 @@
 /**
  * Checkout Fees for WooCommerce
  *
- * @version 2.5.3
+ * @version 2.5.4
  * @since   1.0.0
  * @author  Algoritmika Ltd.
  */
@@ -175,11 +175,17 @@ class Alg_WC_Checkout_Fees {
 	/**
 	 * get_current_gateway.
 	 *
-	 * @version 2.5.0
+	 * @version 2.5.4
 	 * @since   2.4.0
 	 */
 	function get_current_gateway() {
-		return ( '' == ( $current_gateway = WC()->session->chosen_payment_method ) ? get_option( 'woocommerce_default_gateway', '' ) : $current_gateway );
+		if ( '' == ( $current_gateway = WC()->session->chosen_payment_method ) ) {
+			if ( '' == ( $current_gateway = ( ! empty( $_REQUEST['payment_method'] ) ? $_REQUEST['payment_method'] : '' ) ) ) {
+				return ( isset( $this->last_known_current_gateway ) ? $this->last_known_current_gateway : get_option( 'woocommerce_default_gateway', '' ) );
+			}
+		}
+		$this->last_known_current_gateway = $current_gateway;
+		return $current_gateway;
 	}
 
 	/**
